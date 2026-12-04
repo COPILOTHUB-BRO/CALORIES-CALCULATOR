@@ -123,7 +123,7 @@ section{padding:70px 0}.g2,.g3,.g4{grid-template-columns:1fr}.cb{width:38px;heig
 .stars{display:flex;gap:2px}.stars button{font-size:2.1rem;line-height:1;background:none;border:0;color:#3a3a4a;cursor:pointer;min-width:44px;min-height:44px;transition:color .2s}
 .stars button.on{color:var(--gold)}button:disabled{opacity:.55;cursor:not-allowed}
 #thanks{padding:14px;border:1px solid rgba(245,197,66,.5);border-radius:12px;background:rgba(245,197,66,.07)}#thanks a{text-decoration:underline;margin-right:14px}
-.rst{color:var(--gold);letter-spacing:2px;margin-bottom:6px}#rsum{text-align:center;color:var(--gold);font-weight:600;margin-bottom:18px}
+.rst{color:var(--gold);letter-spacing:2px;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -193,7 +193,6 @@ section{padding:70px 0}.g2,.g3,.g4{grid-template-columns:1fr}.cb{width:38px;heig
 
 <section id="reviews"><div class="wrap">
   <h2 class="title rv">What People Say About My Work</h2>
-  <p id="rsum" hidden></p>
   <div class="car rv" id="car" hidden><button class="cb" id="prev" aria-label="Previous">‹</button><div id="rev"></div><button class="cb" id="next" aria-label="Next">›</button></div>
   <p class="center mu" id="revNote"></p>
   <form id="rf" class="card rv fb" novalidate>
@@ -203,7 +202,7 @@ section{padding:70px 0}.g2,.g3,.g4{grid-template-columns:1fr}.cb{width:38px;heig
     <input id="rn" placeholder="Your name" required>
     <input id="rp" placeholder="Project / service (optional)">
     <textarea id="rt" rows="4" placeholder="Write your feedback here" required></textarea>
-    <div class="btns"><button class="btn glow" type="submit" id="rsub">Submit via WhatsApp</button><button class="btn ghost" type="button" id="rmail">Submit via Email</button></div>
+    <div class="btns"><button class="btn glow" type="submit">Submit via WhatsApp</button><button class="btn ghost" type="button" id="rmail">Submit via Email</button></div>
     <small class="mu">Your message opens ready-to-send. Once submitted, the rating cannot be changed.</small>
     <div id="thanks" hidden></div>
   </form>
@@ -246,8 +245,6 @@ var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches
 var I='';
 
 /* ===== EDIT YOUR CONTENT HERE ===== */
-/* Paste your Google Apps Script Web App URL here to collect ALL ratings in a Google Sheet (see setup steps). Empty = ratings go to WhatsApp. */
-var RATING_API='';
 var ROLES=['Web Developer','App Developer','Digital Creator','Technology Enthusiast'];
 var SKILLS=[
  {t:'Web Development',i:'🌐',s:['Website Development','Responsive Web Design','Frontend Development']},
@@ -268,7 +265,7 @@ var AWARDS=[
  {img:'award-2.jpg',c:'Award presentation moment with the framed recognition from Virohan Paramedical Institute.'}];
 /* Projects: add a new {…} object. feat:true makes it a large card */
 var PROJECTS=[
- {feat:1,img:'calories-calculator.jpg',t:'Calories Calculator',st:'Live Project',d:'A personal web project designed to provide calorie-related calculations through an easy-to-use interface.',tags:['Web Project','Calculator','Live'],url:'https://copilothub-bro.github.io/CALORIES-CALCULATOR/'},
+ {feat:1,img:'calories-calculator.jpg',t:'Calories Calculator',st:'Live Project',d:'A personal web project designed to provide calorie-related calculations through an easy-to-use interface.',tags:['Web Project','Calculator','Live'],url:'https://copilothub-bro.github.io/CALORIES-CALCULATOR-/index.html'},
  {img:'project-1.jpg',t:'Raghav Sharma',st:'Delivered',d:'Edit this: describe a website you delivered to a client.',tags:['Website','Client Work']},
  {img:'project-2.jpg',t:'Karan Singh',st:'Delivered',d:'Edit this: describe a website you delivered to a client.',tags:['Website','Client Work']},
  {img:'project-3.jpg',t:'Yusuf Ali',st:'Delivered',d:'Edit this: describe a website you delivered to a client.',tags:['Website','Client Work']},
@@ -296,15 +293,10 @@ $$('img').forEach(function(im){im.onerror=function(){ph(im)}});
 /* reviews carousel (shows only real reviews you add to REVIEWS) */
 var ri=0;
 function stars(n){return '★'.repeat(n)+'☆'.repeat(5-n)}
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function showRev(){var r=REVIEWS[ri];$('#rev').innerHTML='<div class="card rv2">'+(r.rating?'<div class="rst">'+stars(Math.max(1,Math.min(5,Math.round(+r.rating))))+'</div>':'')+'<p>“'+esc(r.text)+'”</p><b>'+esc(r.name)+'</b><small>'+esc(r.project||'')+'</small></div>'}
+function showRev(){var r=REVIEWS[ri];$('#rev').innerHTML='<div class="card rv2">'+(r.rating?'<div class="rst">'+stars(r.rating)+'</div>':'')+'<p>“'+r.text+'”</p><b>'+r.name+'</b><small>'+(r.project||'')+'</small></div>'}
 function go(d){ri=(ri+d+REVIEWS.length)%REVIEWS.length;showRev()}
-function initRev(){var has=REVIEWS.length>0;$('#car').hidden=!has;$('#revNote').textContent=has?'':'No public reviews yet. Be the first to share your feedback below.';
- if(has){if(ri>=REVIEWS.length)ri=0;showRev();$('#prev').onclick=function(){go(-1)};$('#next').onclick=function(){go(1)};$('#prev').style.visibility=$('#next').style.visibility=REVIEWS.length<2?'hidden':'visible'}}
-function loadStats(){if(!RATING_API)return;fetch(RATING_API).then(function(r){return r.json()}).then(function(d){
- if(d&&d.count){var s=$('#rsum');s.hidden=false;s.textContent='★ '+(+d.average).toFixed(1)+' average · '+d.count+' rating'+(d.count>1?'s':'')}
- if(d&&d.reviews){REVIEWS=d.reviews.concat(REVIEWS.filter(function(x){return !x._api}));REVIEWS.forEach(function(x){x._api=1});initRev()}}).catch(function(){})}
-initRev();loadStats();
+if(REVIEWS.length){$('#car').hidden=false;showRev();$('#prev').onclick=function(){go(-1)};$('#next').onclick=function(){go(1)};if(REVIEWS.length<2)$('#prev').style.visibility=$('#next').style.visibility='hidden'}
+else $('#revNote').textContent='No public reviews yet. Be the first to share your feedback below.';
 
 /* feedback form: star rating + typed review, sent via WhatsApp/Email, rating locks after submit */
 var KEY='sk_feedback_v1',cur=0,locked=null,sb=$$('#stars button');
@@ -312,25 +304,19 @@ try{locked=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 function paint(n){sb.forEach(function(b){b.classList.toggle('on',+b.dataset.v<=n)})}
 function links(msg){return '<a href="https://wa.me/916398019580?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener noreferrer">Open WhatsApp</a><a href="mailto:suhailchouadhary@gmail.com?subject='+encodeURIComponent('Feedback for Suhail Khan')+'&body='+encodeURIComponent(msg)+'">Open Email</a>'}
 function showLocked(){paint(locked.rating);$$('#rf input,#rf textarea,#rf .btns button,#stars button').forEach(function(el){el.disabled=true});
- var t=$('#thanks');t.hidden=false;t.innerHTML=locked.api?'<b>Thank you! Your '+locked.rating+' / 5 rating has been submitted.</b> It is final and can’t be changed.':'<b>Thank you! You rated '+locked.rating+' / 5.</b> This rating is final and can’t be changed. If your app didn’t open, send it here:<br><br>'+links(locked.msg);$('#rl').textContent=stars(locked.rating)+'  ('+locked.rating+' / 5)'}
+ var t=$('#thanks');t.hidden=false;t.innerHTML='<b>Thank you! You rated '+locked.rating+' / 5.</b> This rating is final and can’t be changed. If your app didn’t open, send it here:<br><br>'+links(locked.msg);$('#rl').textContent=stars(locked.rating)+'  ('+locked.rating+' / 5)'}
 sb.forEach(function(b){b.onclick=function(){if(locked)return;cur=+b.dataset.v;paint(cur);$('#rl').textContent=cur+' / 5 selected'};
  b.onmouseenter=function(){if(!locked)paint(+b.dataset.v)};b.onmouseleave=function(){if(!locked)paint(cur)}});
-var busy=false;
-function lockIt(msg,api){locked={rating:cur,msg:msg,api:api?1:0};try{localStorage.setItem(KEY,JSON.stringify(locked))}catch(e){}showLocked()}
-function sendFb(via){if(locked||busy)return;
+function sendFb(via){if(locked)return;
  if(!cur){$('#rl').textContent='Please select a star rating first.';return}
  if(!$('#rn').value.trim()||!$('#rt').value.trim()){$('#rl').textContent='Please enter your name and feedback.';return}
- var nm=$('#rn').value.trim(),pj=$('#rp').value.trim(),tx=$('#rt').value.trim();
- var msg='New feedback for Suhail Khan portfolio\n\nRating: '+stars(cur)+' ('+cur+'/5)\nName: '+nm+'\nProject: '+(pj||'-')+'\nFeedback: '+tx;
- if(via==='mail'){lockIt(msg,0);location.href='mailto:suhailchouadhary@gmail.com?subject='+encodeURIComponent('Feedback for Suhail Khan')+'&body='+encodeURIComponent(msg);return}
- if(!RATING_API){lockIt(msg,0);window.open('https://wa.me/916398019580?text='+encodeURIComponent(msg),'_blank','noopener');return}
- busy=true;$('#rl').textContent='Submitting…';
- fetch(RATING_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({rating:cur,name:nm,project:pj,text:tx})})
- .then(function(){busy=false;lockIt(msg,1);setTimeout(loadStats,1500)})
- .catch(function(){busy=false;$('#rl').textContent='Could not submit. Please check your internet and try again.'})}
+ var msg='New feedback for Suhail Khan portfolio\n\nRating: '+stars(cur)+' ('+cur+'/5)\nName: '+$('#rn').value.trim()+'\nProject: '+($('#rp').value.trim()||'-')+'\nFeedback: '+$('#rt').value.trim();
+ locked={rating:cur,msg:msg};try{localStorage.setItem(KEY,JSON.stringify(locked))}catch(e){}
+ showLocked();
+ if(via==='mail')location.href='mailto:suhailchouadhary@gmail.com?subject='+encodeURIComponent('Feedback for Suhail Khan')+'&body='+encodeURIComponent(msg);
+ else window.open('https://wa.me/916398019580?text='+encodeURIComponent(msg),'_blank','noopener')}
 $('#rf').addEventListener('submit',function(e){e.preventDefault();sendFb('wa')});
 $('#rmail').onclick=function(){sendFb('mail')};
-if(RATING_API)$('#rsub').textContent='Submit Feedback';
 if(locked&&locked.rating)showLocked();
 
 /* lightbox */
