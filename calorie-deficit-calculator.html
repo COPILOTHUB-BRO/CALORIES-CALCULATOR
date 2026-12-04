@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calorie Deficit Calculator: Daily Calories and Goal Date</title>
+<meta name="description" content="Free calorie deficit calculator. Enter your goal weight and pace to see daily calories, deficit size and the date you could reach your target.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#EEF2EA">
+<meta property="og:title" content="Calorie Deficit Calculator: Daily Calories and Goal Date">
+<meta property="og:description" content="Free calorie deficit calculator. Enter your goal weight and pace to see daily calories, deficit size and the date you could reach your target.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calories Calculator">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/social-preview.png">
+<meta property="og:image" content="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calories Calculator: free calorie, BMI, TDEE, protein and water tools">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:url" content="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/calorie-deficit-calculator.html">
+<link rel="canonical" href="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/calorie-deficit-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap"></noscript>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calorie Deficit Calculator", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "description": "Free calorie deficit calculator. Enter your goal weight and pace to see daily calories, deficit size and the date you could reach your target.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many calories should I eat to lose weight?", "acceptedAnswer": {"@type": "Answer", "text": "Start with your maintenance calories (TDEE) and subtract 250 to 500 kcal a day. Do not go below 1,200 kcal for women or 1,500 kcal for men without medical guidance."}}, {"@type": "Question", "name": "How long will it take to lose 10 kg?", "acceptedAnswer": {"@type": "Answer", "text": "At a steady 0.5 kg a week it takes about 20 weeks. Use the calculator for your own timeline."}}, {"@type": "Question", "name": "Is a 1,000 calorie deficit safe?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not without supervision. It risks muscle loss, fatigue and nutrient gaps, and most people cannot sustain it."}}, {"@type": "Question", "name": "Do I need to exercise to lose weight?", "acceptedAnswer": {"@type": "Answer", "text": "No, diet alone can create a deficit. Exercise helps preserve muscle, improves health and makes the deficit easier to maintain."}}, {"@type": "Question", "name": "Why am I not losing weight in a calorie deficit?", "acceptedAnswer": {"@type": "Answer", "text": "Common reasons are underestimating portions, overestimating activity, weekend eating and water retention. Track honestly for two weeks and adjust."}}]}]</script>
+</head>
+<body data-tool="deficit">
+<header class="top">
+  <a class="brand" href="index.html">Calories Calculator</a>
+  <nav aria-label="Main"><a href="index.html" aria-current="page">Calorie</a><a href="bmi-calculator.html">BMI</a><a href="tdee-calculator.html">TDEE</a><a href="protein-calculator.html">Protein</a><a href="water-intake-calculator.html">Water</a><a href="food-calories.html">Foods</a></nav>
+</header>
+<main>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Calorie Deficit Calculator</span></nav>
+<section class="tool">
+  <div class="tool-form">
+    <h1>Calorie deficit calculator</h1>
+    <p class="lede">Enter your details, your goal weight and how fast you want to lose it. You get a daily calorie target and an estimated date.</p>
+    <form id="calc" novalidate>
+      <div class="seg" role="radiogroup" aria-label="Units"><input type="radio" name="units" id="u-metric" value="metric" checked><label for="u-metric">cm / kg</label><input type="radio" name="units" id="u-imp" value="imperial"><label for="u-imp">ft-in / lb</label></div><div class="seg" role="radiogroup" aria-label="Sex"><input type="radio" name="sex" id="s-f" value="female" checked><label for="s-f">Female</label><input type="radio" name="sex" id="s-m" value="male"><label for="s-m">Male</label></div><div class="grid"><div class="field"><label for="age">Age</label><input id="age" type="number" inputmode="numeric" min="15" max="90" placeholder="28"><span class="unit">years</span></div><div class="field" id="h-metric"><label for="cm">Height</label><input id="cm" type="number" inputmode="decimal" placeholder="165"><span class="unit">cm</span></div><div class="field two" id="h-imp" hidden><label for="ft">Height</label><input id="ft" type="number" inputmode="numeric" placeholder="5"><span class="unit">ft</span><input id="inch" type="number" inputmode="decimal" aria-label="Inches" placeholder="6"><span class="unit">in</span></div><div class="field"><label for="wt">Weight</label><input id="wt" type="number" inputmode="decimal" placeholder="64"><span class="unit wu">kg</span></div></div><div class="grid g2"><div class="field"><label for="gw">Goal weight</label><input id="gw" type="number" inputmode="decimal" placeholder="58"><span class="unit wu">kg</span></div></div><div class="field block"><label for="act">How active are you in a normal week?</label><select id="act"><option value="1.2">Desk job, little exercise</option><option value="1.375">Light: walks or workouts 1 to 3 days</option><option value="1.55" selected>Moderate: exercise 3 to 5 days</option><option value="1.725">Very active: hard exercise 6 to 7 days</option><option value="1.9">Extra active: physical job plus training</option></select></div><div class="field block"><label for="pace">Pace</label><select id="pace"><option value="0.25">Gentle: 0.25 kg (0.5 lb) a week</option><option value="0.5" selected>Steady: 0.5 kg (1 lb) a week</option><option value="0.75">Brisk: 0.75 kg (1.5 lb) a week</option><option value="1">Aggressive: 1 kg (2 lb) a week</option></select></div>
+      <p class="error" id="err" role="alert"></p>
+      <div class="actions"><button type="submit" class="btn">Calculate</button><button type="button" class="link" id="reset">Clear</button></div>
+    </form>
+  </div>
+  <aside class="tool-result" aria-live="polite"><div id="res"><p class="empty">Your daily target and goal date will appear here.</p></div></aside>
+</section>
+<section class="wrap"><article class="guide"><h2>What is a calorie deficit?</h2>
+<p>A calorie deficit means eating fewer calories than your body uses, so it draws on stored energy, mostly fat. Roughly 7,700 kcal of deficit equals one kilogram of body weight (3,500 kcal per pound). That is a rule of thumb, because your body adapts and weight also moves with water.</p>
+<h2>How big should your deficit be?</h2>
+<div class="table-scroll"><table><thead><tr><th>Pace</th><th>Daily deficit</th><th>Good for</th></tr></thead><tbody><tr><td>0.25 kg (0.5 lb) a week</td><td>About 275 kcal</td><td>Small amounts to lose, busy periods</td></tr><tr><td>0.5 kg (1 lb) a week</td><td>About 550 kcal</td><td>Most people, the best default</td></tr><tr><td>0.75 kg (1.5 lb) a week</td><td>About 825 kcal</td><td>Higher body weight, short term</td></tr><tr><td>1 kg (2 lb) a week</td><td>About 1,100 kcal</td><td>Only with medical supervision</td></tr></tbody></table></div>
+<p>Bigger deficits cost you muscle, energy and mood, and most people cannot hold them. Slower is usually faster in the long run, because you keep going.</p>
+<h2>Ways to create a deficit without feeling starved</h2>
+<ul><li>Cut liquid calories first: sweetened tea, juice, soft drinks and alcohol.</li><li>Measure cooking oil, ghee and butter. They are dense and easy to overpour.</li><li>Fill half your plate with vegetables and keep a protein source at every meal.</li><li>Walk more. An extra 20 to 30 minutes a day adds up without making you hungrier.</li><li>Keep weekends close to weekdays. Two loose days can cancel a five-day deficit.</li></ul>
+<h2>Calories burned by common activities (30 minutes)</h2>
+<div class="table-scroll"><table><thead><tr><th>Activity</th><th>60 kg person</th><th>80 kg person</th></tr></thead><tbody><tr><td>Walking, 4.8 km/h (3 mph)</td><td>105 kcal</td><td>140 kcal</td></tr><tr><td>Brisk walking, 6.4 km/h (4 mph)</td><td>150 kcal</td><td>200 kcal</td></tr><tr><td>Jogging, 8 km/h (5 mph)</td><td>249 kcal</td><td>332 kcal</td></tr><tr><td>Running, 9.7 km/h (6 mph)</td><td>294 kcal</td><td>392 kcal</td></tr><tr><td>Cycling, 16 to 19 km/h</td><td>204 kcal</td><td>272 kcal</td></tr><tr><td>Swimming laps, moderate</td><td>174 kcal</td><td>232 kcal</td></tr><tr><td>Yoga (hatha)</td><td>75 kcal</td><td>100 kcal</td></tr><tr><td>Strength training, general</td><td>105 kcal</td><td>140 kcal</td></tr></tbody></table></div>
+<p>Figures use MET values from the Compendium of Physical Activities. They are approximations, and fitness trackers often overestimate. Do not eat back every calorie you burn.</p>
+<h2>When weight loss stalls</h2>
+<p>Plateaus are normal. As you lose weight you burn slightly less, so your target needs to be recalculated every 4 to 5 kg. Check portion sizes, weekend eating and sleep, and give any change two to three weeks before you judge it. If you cannot find a cause, a short maintenance break can help.</p><p class="meta-note">Last reviewed December 2026. Estimates only, not medical advice. See our <a href="disclaimer.html">medical disclaimer</a>.</p></article></section>
+<section class="band" id="faq">
+  <div class="wrap narrow">
+    <h2>Frequently asked questions</h2>
+    <details><summary>How many calories should I eat to lose weight?</summary><p>Start with your maintenance calories (TDEE) and subtract 250 to 500 kcal a day. Do not go below 1,200 kcal for women or 1,500 kcal for men without medical guidance.</p></details>
+    <details><summary>How long will it take to lose 10 kg?</summary><p>At a steady 0.5 kg a week it takes about 20 weeks. Use the calculator for your own timeline.</p></details>
+    <details><summary>Is a 1,000 calorie deficit safe?</summary><p>Usually not without supervision. It risks muscle loss, fatigue and nutrient gaps, and most people cannot sustain it.</p></details>
+    <details><summary>Do I need to exercise to lose weight?</summary><p>No, diet alone can create a deficit. Exercise helps preserve muscle, improves health and makes the deficit easier to maintain.</p></details>
+    <details><summary>Why am I not losing weight in a calorie deficit?</summary><p>Common reasons are underestimating portions, overestimating activity, weekend eating and water retention. Track honestly for two weeks and adjust.</p></details>
+  </div>
+</section>
+<section class="wrap related">
+  <h2>Related tools</h2>
+  <div class="cards"><a href="index.html"><strong>Calorie Calculator</strong><span>Daily calories and macros for your goal</span></a><a href="tdee-calculator.html"><strong>TDEE Calculator</strong><span>Total daily energy expenditure by activity level</span></a><a href="protein-calculator.html"><strong>Protein Calculator</strong><span>How many grams of protein you need</span></a><a href="calorie-meal-plans.html"><strong>1200, 1500 and 2000 Calorie Meal Plans</strong><span>Sample days of eating at three targets</span></a></div>
+</section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div><h2 class="fh">Calculators</h2><ul><li><a href="index.html">Calorie Calculator</a></li><li><a href="bmi-calculator.html">BMI Calculator</a></li><li><a href="tdee-calculator.html">TDEE Calculator</a></li><li><a href="bmr-calculator.html">BMR Calculator</a></li><li><a href="protein-calculator.html">Protein Calculator</a></li><li><a href="water-intake-calculator.html">Water Intake Calculator</a></li><li><a href="calorie-deficit-calculator.html">Calorie Deficit Calculator</a></li><li><a href="calorie-meal-plans.html">1200, 1500 and 2000 Calorie Meal Plans</a></li></ul></div>
+    <div><h2 class="fh">Food calories</h2><ul><li><a href="food-calories.html">All food calories</a></li><li><a href="calories-in-roti.html">Calories in roti</a></li><li><a href="calories-in-rice.html">Calories in rice</a></li><li><a href="calories-in-egg.html">Calories in an egg</a></li><li><a href="calories-in-dal.html">Calories in dal</a></li><li><a href="calories-in-paneer.html">Calories in paneer</a></li></ul></div>
+    <div><h2 class="fh">Site</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy policy</a></li><li><a href="terms.html">Terms and conditions</a></li><li><a href="disclaimer.html">Medical disclaimer</a></li><li><a href="#" id="cookie-settings">Cookie settings</a></li></ul></div>
+  </div>
+  <div class="wrap foot-note">
+    <p><strong>Calories Calculator</strong> gives estimates for general information only. It is not medical advice. Please consult a doctor or registered dietitian before making big changes to your diet.</p>
+    <p class="small">&copy; <span id="yr">2026</span> Calories Calculator</p>
+  </div>
+</footer>
+<script src="tools.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TDEE Calculator: Maintenance Calories by Activity Level</title>
+<meta name="description" content="Free TDEE calculator. Find your BMR and total daily energy expenditure by activity level, plus calories for fat loss and weight gain.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#EEF2EA">
+<meta property="og:title" content="TDEE Calculator: Maintenance Calories by Activity Level">
+<meta property="og:description" content="Free TDEE calculator. Find your BMR and total daily energy expenditure by activity level, plus calories for fat loss and weight gain.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calories Calculator">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/social-preview.png">
+<meta property="og:image" content="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calories Calculator: free calorie, BMI, TDEE, protein and water tools">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:url" content="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/tdee-calculator.html">
+<link rel="canonical" href="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/tdee-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap"></noscript>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "TDEE Calculator", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "description": "Free TDEE calculator. Find your BMR and total daily energy expenditure by activity level, plus calories for fat loss and weight gain.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between BMR and TDEE?", "acceptedAnswer": {"@type": "Answer", "text": "BMR is what you burn at complete rest. TDEE adds everything you do on top of that, including daily movement, exercise and digestion."}}, {"@type": "Question", "name": "How do I calculate my TDEE?", "acceptedAnswer": {"@type": "Answer", "text": "Estimate your BMR with a formula such as Mifflin-St Jeor, then multiply by an activity factor between 1.2 and 1.9."}}, {"@type": "Question", "name": "Should I eat at my TDEE to lose weight?", "acceptedAnswer": {"@type": "Answer", "text": "No. To lose weight you eat below your TDEE. Eating at TDEE keeps your weight the same."}}, {"@type": "Question", "name": "How accurate is a TDEE calculator?", "acceptedAnswer": {"@type": "Answer", "text": "It is an estimate and can be off by several hundred calories. Track your weight for two to three weeks and adjust by 100 to 150 kcal if needed."}}, {"@type": "Question", "name": "Does strength training change my TDEE?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, slightly. Workouts burn calories and added muscle raises your BMR a little, but the effect is smaller than most people expect."}}]}]</script>
+</head>
+<body data-tool="tdee">
+<header class="top">
+  <a class="brand" href="index.html">Calories Calculator</a>
+  <nav aria-label="Main"><a href="index.html">Calorie</a><a href="bmi-calculator.html">BMI</a><a href="tdee-calculator.html" aria-current="page">TDEE</a><a href="protein-calculator.html">Protein</a><a href="water-intake-calculator.html">Water</a><a href="food-calories.html">Foods</a></nav>
+</header>
+<main>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>TDEE Calculator</span></nav>
+<section class="tool">
+  <div class="tool-form">
+    <h1>TDEE calculator</h1>
+    <p class="lede">Total daily energy expenditure (TDEE) is the number of calories you burn in a day, including everything you do. Enter your details to see your maintenance calories and targets for losing or gaining.</p>
+    <form id="calc" novalidate>
+      <div class="seg" role="radiogroup" aria-label="Units"><input type="radio" name="units" id="u-metric" value="metric" checked><label for="u-metric">cm / kg</label><input type="radio" name="units" id="u-imp" value="imperial"><label for="u-imp">ft-in / lb</label></div><div class="seg" role="radiogroup" aria-label="Sex"><input type="radio" name="sex" id="s-f" value="female" checked><label for="s-f">Female</label><input type="radio" name="sex" id="s-m" value="male"><label for="s-m">Male</label></div><div class="grid"><div class="field"><label for="age">Age</label><input id="age" type="number" inputmode="numeric" min="15" max="90" placeholder="28"><span class="unit">years</span></div><div class="field" id="h-metric"><label for="cm">Height</label><input id="cm" type="number" inputmode="decimal" placeholder="165"><span class="unit">cm</span></div><div class="field two" id="h-imp" hidden><label for="ft">Height</label><input id="ft" type="number" inputmode="numeric" placeholder="5"><span class="unit">ft</span><input id="inch" type="number" inputmode="decimal" aria-label="Inches" placeholder="6"><span class="unit">in</span></div><div class="field"><label for="wt">Weight</label><input id="wt" type="number" inputmode="decimal" placeholder="64"><span class="unit wu">kg</span></div></div><div class="field block"><label for="act">How active are you in a normal week?</label><select id="act"><option value="1.2">Desk job, little exercise</option><option value="1.375">Light: walks or workouts 1 to 3 days</option><option value="1.55" selected>Moderate: exercise 3 to 5 days</option><option value="1.725">Very active: hard exercise 6 to 7 days</option><option value="1.9">Extra active: physical job plus training</option></select></div>
+      <p class="error" id="err" role="alert"></p>
+      <div class="actions"><button type="submit" class="btn">Calculate</button><button type="button" class="link" id="reset">Clear</button></div>
+    </form>
+  </div>
+  <aside class="tool-result" aria-live="polite"><div id="res"><p class="empty">Your TDEE and calorie targets will appear here.</p></div></aside>
+</section>
+<section class="wrap"><article class="guide"><h2>What is TDEE?</h2>
+<p>TDEE is the sum of all the energy your body uses in 24 hours. Eat about this many calories and your weight should hold steady. Eat less and you lose weight, eat more and you gain. It is the starting point for almost every nutrition plan.</p>
+<h2>What TDEE is made of</h2>
+<div class="table-scroll"><table><thead><tr><th>Part</th><th>Share of TDEE</th><th>What it is</th></tr></thead><tbody><tr><td>BMR</td><td>60 to 70%</td><td>Energy to keep you alive at rest</td></tr><tr><td>Daily movement (NEAT)</td><td>15 to 30%</td><td>Walking, chores, fidgeting, standing</td></tr><tr><td>Exercise</td><td>5 to 10%</td><td>Planned workouts and sports</td></tr><tr><td>Thermic effect of food</td><td>About 10%</td><td>Energy used to digest what you eat</td></tr></tbody></table></div>
+<h2>How this calculator works</h2>
+<p>It estimates your BMR with the Mifflin-St Jeor equation and multiplies the result by an activity factor. The factors used are 1.2 for a desk job with little exercise, 1.375 for light activity, 1.55 for moderate exercise, 1.725 for very active and 1.9 for extra active.</p>
+<div class="table-scroll"><table><thead><tr><th>Activity level</th><th>Factor</th><th>Example</th></tr></thead><tbody><tr><td>Desk job, little exercise</td><td>1.2</td><td>Office work, few steps</td></tr><tr><td>Light</td><td>1.375</td><td>Walks or workouts 1 to 3 days</td></tr><tr><td>Moderate</td><td>1.55</td><td>Exercise 3 to 5 days</td></tr><tr><td>Very active</td><td>1.725</td><td>Hard exercise 6 to 7 days</td></tr><tr><td>Extra active</td><td>1.9</td><td>Physical job plus daily training</td></tr></tbody></table></div>
+<h2>Using your TDEE for a goal</h2>
+<ul><li><strong>Lose weight:</strong> eat 250 to 500 kcal below TDEE. A 500 kcal gap is roughly half a kilo (1 lb) a week.</li><li><strong>Maintain:</strong> eat close to your TDEE and recheck every few weeks.</li><li><strong>Gain weight:</strong> eat 250 to 500 kcal above TDEE and pair it with strength training.</li></ul>
+<p>Pick your activity level honestly. Most people overestimate it. If you are between two levels, choose the lower one and adjust after two to three weeks of tracking your weight.</p>
+<h2>Why your real TDEE may differ</h2>
+<p>Muscle mass, genetics, sleep, stress, medication and age all shift how many calories you burn. The calculator gives an average for people with your stats, so your own number can be a few hundred calories higher or lower. The best test is practical: eat at your estimate for two weeks and watch the scale trend.</p><p class="meta-note">Last reviewed December 2026. Estimates only, not medical advice. See our <a href="disclaimer.html">medical disclaimer</a>.</p></article></section>
+<section class="band" id="faq">
+  <div class="wrap narrow">
+    <h2>Frequently asked questions</h2>
+    <details><summary>What is the difference between BMR and TDEE?</summary><p>BMR is what you burn at complete rest. TDEE adds everything you do on top of that, including daily movement, exercise and digestion.</p></details>
+    <details><summary>How do I calculate my TDEE?</summary><p>Estimate your BMR with a formula such as Mifflin-St Jeor, then multiply by an activity factor between 1.2 and 1.9.</p></details>
+    <details><summary>Should I eat at my TDEE to lose weight?</summary><p>No. To lose weight you eat below your TDEE. Eating at TDEE keeps your weight the same.</p></details>
+    <details><summary>How accurate is a TDEE calculator?</summary><p>It is an estimate and can be off by several hundred calories. Track your weight for two to three weeks and adjust by 100 to 150 kcal if needed.</p></details>
+    <details><summary>Does strength training change my TDEE?</summary><p>Yes, slightly. Workouts burn calories and added muscle raises your BMR a little, but the effect is smaller than most people expect.</p></details>
+  </div>
+</section>
+<section class="wrap related">
+  <h2>Related tools</h2>
+  <div class="cards"><a href="index.html"><strong>Calorie Calculator</strong><span>Daily calories and macros for your goal</span></a><a href="bmr-calculator.html"><strong>BMR Calculator</strong><span>Resting calories with three formulas</span></a><a href="calorie-deficit-calculator.html"><strong>Calorie Deficit Calculator</strong><span>Plan the pace and date of your weight loss</span></a><a href="calorie-meal-plans.html"><strong>1200, 1500 and 2000 Calorie Meal Plans</strong><span>Sample days of eating at three targets</span></a></div>
+</section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div><h2 class="fh">Calculators</h2><ul><li><a href="index.html">Calorie Calculator</a></li><li><a href="bmi-calculator.html">BMI Calculator</a></li><li><a href="tdee-calculator.html">TDEE Calculator</a></li><li><a href="bmr-calculator.html">BMR Calculator</a></li><li><a href="protein-calculator.html">Protein Calculator</a></li><li><a href="water-intake-calculator.html">Water Intake Calculator</a></li><li><a href="calorie-deficit-calculator.html">Calorie Deficit Calculator</a></li><li><a href="calorie-meal-plans.html">1200, 1500 and 2000 Calorie Meal Plans</a></li></ul></div>
+    <div><h2 class="fh">Food calories</h2><ul><li><a href="food-calories.html">All food calories</a></li><li><a href="calories-in-roti.html">Calories in roti</a></li><li><a href="calories-in-rice.html">Calories in rice</a></li><li><a href="calories-in-egg.html">Calories in an egg</a></li><li><a href="calories-in-dal.html">Calories in dal</a></li><li><a href="calories-in-paneer.html">Calories in paneer</a></li></ul></div>
+    <div><h2 class="fh">Site</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy policy</a></li><li><a href="terms.html">Terms and conditions</a></li><li><a href="disclaimer.html">Medical disclaimer</a></li><li><a href="#" id="cookie-settings">Cookie settings</a></li></ul></div>
+  </div>
+  <div class="wrap foot-note">
+    <p><strong>Calories Calculator</strong> gives estimates for general information only. It is not medical advice. Please consult a doctor or registered dietitian before making big changes to your diet.</p>
+    <p class="small">&copy; <span id="yr">2026</span> Calories Calculator</p>
+  </div>
+</footer>
+<script src="tools.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>

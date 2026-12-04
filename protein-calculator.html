@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protein Calculator: How Much Protein Do I Need Per Day?</title>
+<meta name="description" content="Free protein calculator. See how many grams of protein you need each day for health, exercise, muscle gain or fat loss, with per-meal amounts and food examples.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#EEF2EA">
+<meta property="og:title" content="Protein Calculator: How Much Protein Do I Need Per Day?">
+<meta property="og:description" content="Free protein calculator. See how many grams of protein you need each day for health, exercise, muscle gain or fat loss, with per-meal amounts and food examples.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calories Calculator">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/social-preview.png">
+<meta property="og:image" content="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calories Calculator: free calorie, BMI, TDEE, protein and water tools">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:url" content="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/protein-calculator.html">
+<link rel="canonical" href="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/protein-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap"></noscript>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Protein Calculator", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "description": "Free protein calculator. See how many grams of protein you need each day for health, exercise, muscle gain or fat loss, with per-meal amounts and food examples.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much protein should I eat per day?", "acceptedAnswer": {"@type": "Answer", "text": "Most healthy adults need at least 0.8 g per kg of body weight. Active people and those losing weight usually do better on 1.2 to 2.2 g per kg."}}, {"@type": "Question", "name": "How much protein do I need to build muscle?", "acceptedAnswer": {"@type": "Answer", "text": "Research supports about 1.6 to 2.2 g per kg of body weight per day, combined with resistance training and enough total calories."}}, {"@type": "Question", "name": "How much protein do I need to lose weight?", "acceptedAnswer": {"@type": "Answer", "text": "A higher intake of 1.6 to 2.2 g per kg helps you stay full and protects muscle while you eat fewer calories."}}, {"@type": "Question", "name": "Can I get enough protein as a vegetarian?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Combine dal, legumes, paneer, curd, milk, soy and nuts across the day. Check your total against this calculator."}}, {"@type": "Question", "name": "Is too much protein harmful?", "acceptedAnswer": {"@type": "Answer", "text": "For healthy people, intakes up to around 2 g per kg are considered safe. People with kidney disease should follow medical advice."}}]}]</script>
+</head>
+<body data-tool="protein">
+<header class="top">
+  <a class="brand" href="index.html">Calories Calculator</a>
+  <nav aria-label="Main"><a href="index.html">Calorie</a><a href="bmi-calculator.html">BMI</a><a href="tdee-calculator.html">TDEE</a><a href="protein-calculator.html" aria-current="page">Protein</a><a href="water-intake-calculator.html">Water</a><a href="food-calories.html">Foods</a></nav>
+</header>
+<main>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Protein Calculator</span></nav>
+<section class="tool">
+  <div class="tool-form">
+    <h1>Protein calculator</h1>
+    <p class="lede">Choose your goal and weight to see a daily protein range in grams, and how to split it across meals.</p>
+    <form id="calc" novalidate>
+      <div class="seg" role="radiogroup" aria-label="Units"><input type="radio" name="units" id="u-metric" value="metric" checked><label for="u-metric">cm / kg</label><input type="radio" name="units" id="u-imp" value="imperial"><label for="u-imp">ft-in / lb</label></div><div class="grid g2"><div class="field"><label for="wt">Weight</label><input id="wt" type="number" inputmode="decimal" placeholder="64"><span class="unit wu">kg</span></div></div><div class="field block"><label for="pg">Your goal</label><select id="pg"><option value="0.8,1.0">General health, little exercise</option><option value="1.0,1.2">Over 65 and staying strong</option><option value="1.2,1.6" selected>Regular exercise or sport</option><option value="1.6,2.2">Building muscle</option><option value="1.6,2.2">Losing fat while keeping muscle</option></select></div>
+      <p class="error" id="err" role="alert"></p>
+      <div class="actions"><button type="submit" class="btn">Calculate</button><button type="button" class="link" id="reset">Clear</button></div>
+    </form>
+  </div>
+  <aside class="tool-result" aria-live="polite"><div id="res"><p class="empty">Your daily protein range will appear here.</p></div></aside>
+</section>
+<section class="wrap"><article class="guide"><h2>How much protein do you need?</h2>
+<p>The standard recommendation for healthy adults is about 0.8 g of protein per kilogram of body weight per day. That is the minimum to avoid deficiency, not an ideal target. People who train, are losing weight or are older often do better on more.</p>
+<div class="table-scroll"><table><thead><tr><th>Goal</th><th>Protein per kg per day</th><th>For a 70 kg person</th></tr></thead><tbody><tr><td>General health</td><td>0.8 to 1.0 g</td><td>56 to 70 g</td></tr><tr><td>Over 65</td><td>1.0 to 1.2 g</td><td>70 to 84 g</td></tr><tr><td>Regular exercise</td><td>1.2 to 1.6 g</td><td>84 to 112 g</td></tr><tr><td>Building muscle</td><td>1.6 to 2.2 g</td><td>112 to 154 g</td></tr><tr><td>Fat loss, keeping muscle</td><td>1.6 to 2.2 g</td><td>112 to 154 g</td></tr></tbody></table></div>
+<h2>Common protein foods</h2>
+<div class="table-scroll"><table><thead><tr><th>Food</th><th>Portion</th><th>Protein</th></tr></thead><tbody><tr><td>Chicken breast, cooked</td><td>100 g</td><td>31 g</td></tr><tr><td>Paneer</td><td>100 g</td><td>18 g</td></tr><tr><td>Egg, large</td><td>1</td><td>6 g</td></tr><tr><td>Cooked lentils (dal)</td><td>1 katori, 150 g</td><td>9 to 13 g</td></tr><tr><td>Plain Greek yogurt</td><td>170 g</td><td>17 g</td></tr><tr><td>Tofu, firm</td><td>100 g</td><td>8 to 15 g</td></tr><tr><td>Chickpeas, cooked</td><td>1 cup</td><td>15 g</td></tr><tr><td>Milk</td><td>1 cup</td><td>8 g</td></tr><tr><td>Roti</td><td>1 medium</td><td>3.5 g</td></tr></tbody></table></div>
+<h2>Spreading it through the day</h2>
+<p>Aim for 20 to 40 g at each main meal rather than leaving most of it to dinner. A breakfast with eggs, curd or besan chilla sets you up better than tea and a biscuit. If you eat three meals, divide your daily total by three and build each plate around a protein source.</p>
+<h2>Vegetarian and vegan protein</h2>
+<p>You can meet your target without meat. Dal, chana, rajma, paneer, curd, milk, soy, tofu, nuts and seeds all contribute. Eating a mix of legumes and grains over the day, such as dal with rice or roti, covers all the essential amino acids. Vegans may need to aim for the upper end of the range because plant proteins are slightly less digestible.</p>
+<h2>Is more protein always better?</h2>
+<p>Not beyond a point. Intakes above about 2.2 g per kg rarely add benefit for most people. If you have kidney disease, or any medical condition that affects how you process protein, speak to your doctor before raising it.</p><p class="meta-note">Last reviewed December 2026. Estimates only, not medical advice. See our <a href="disclaimer.html">medical disclaimer</a>.</p></article></section>
+<section class="band" id="faq">
+  <div class="wrap narrow">
+    <h2>Frequently asked questions</h2>
+    <details><summary>How much protein should I eat per day?</summary><p>Most healthy adults need at least 0.8 g per kg of body weight. Active people and those losing weight usually do better on 1.2 to 2.2 g per kg.</p></details>
+    <details><summary>How much protein do I need to build muscle?</summary><p>Research supports about 1.6 to 2.2 g per kg of body weight per day, combined with resistance training and enough total calories.</p></details>
+    <details><summary>How much protein do I need to lose weight?</summary><p>A higher intake of 1.6 to 2.2 g per kg helps you stay full and protects muscle while you eat fewer calories.</p></details>
+    <details><summary>Can I get enough protein as a vegetarian?</summary><p>Yes. Combine dal, legumes, paneer, curd, milk, soy and nuts across the day. Check your total against this calculator.</p></details>
+    <details><summary>Is too much protein harmful?</summary><p>For healthy people, intakes up to around 2 g per kg are considered safe. People with kidney disease should follow medical advice.</p></details>
+  </div>
+</section>
+<section class="wrap related">
+  <h2>Related tools</h2>
+  <div class="cards"><a href="index.html"><strong>Calorie Calculator</strong><span>Daily calories and macros for your goal</span></a><a href="tdee-calculator.html"><strong>TDEE Calculator</strong><span>Total daily energy expenditure by activity level</span></a></div>
+</section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div><h2 class="fh">Calculators</h2><ul><li><a href="index.html">Calorie Calculator</a></li><li><a href="bmi-calculator.html">BMI Calculator</a></li><li><a href="tdee-calculator.html">TDEE Calculator</a></li><li><a href="bmr-calculator.html">BMR Calculator</a></li><li><a href="protein-calculator.html">Protein Calculator</a></li><li><a href="water-intake-calculator.html">Water Intake Calculator</a></li><li><a href="calorie-deficit-calculator.html">Calorie Deficit Calculator</a></li><li><a href="calorie-meal-plans.html">1200, 1500 and 2000 Calorie Meal Plans</a></li></ul></div>
+    <div><h2 class="fh">Food calories</h2><ul><li><a href="food-calories.html">All food calories</a></li><li><a href="calories-in-roti.html">Calories in roti</a></li><li><a href="calories-in-rice.html">Calories in rice</a></li><li><a href="calories-in-egg.html">Calories in an egg</a></li><li><a href="calories-in-dal.html">Calories in dal</a></li><li><a href="calories-in-paneer.html">Calories in paneer</a></li></ul></div>
+    <div><h2 class="fh">Site</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy policy</a></li><li><a href="terms.html">Terms and conditions</a></li><li><a href="disclaimer.html">Medical disclaimer</a></li><li><a href="#" id="cookie-settings">Cookie settings</a></li></ul></div>
+  </div>
+  <div class="wrap foot-note">
+    <p><strong>Calories Calculator</strong> gives estimates for general information only. It is not medical advice. Please consult a doctor or registered dietitian before making big changes to your diet.</p>
+    <p class="small">&copy; <span id="yr">2026</span> Calories Calculator</p>
+  </div>
+</footer>
+<script src="tools.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>

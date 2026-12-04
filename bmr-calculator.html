@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMR Calculator: Basal Metabolic Rate in kcal and kJ</title>
+<meta name="description" content="Free BMR calculator. Calculate your basal metabolic rate in kcal and kJ using Mifflin-St Jeor, revised Harris-Benedict or Katch-McArdle, and compare all three.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#EEF2EA">
+<meta property="og:title" content="BMR Calculator: Basal Metabolic Rate in kcal and kJ">
+<meta property="og:description" content="Free BMR calculator. Calculate your basal metabolic rate in kcal and kJ using Mifflin-St Jeor, revised Harris-Benedict or Katch-McArdle, and compare all three.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calories Calculator">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/social-preview.png">
+<meta property="og:image" content="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calories Calculator: free calorie, BMI, TDEE, protein and water tools">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:url" content="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/bmr-calculator.html">
+<link rel="canonical" href="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/bmr-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap"></noscript>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "BMR Calculator", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "description": "Free BMR calculator. Calculate your basal metabolic rate in kcal and kJ using Mifflin-St Jeor, revised Harris-Benedict or Katch-McArdle, and compare all three.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a normal BMR?", "acceptedAnswer": {"@type": "Answer", "text": "It varies with size, age and sex. Many adult women fall between about 1,200 and 1,600 kcal and many adult men between 1,500 and 2,000 kcal."}}, {"@type": "Question", "name": "Which BMR formula is most accurate?", "acceptedAnswer": {"@type": "Answer", "text": "Mifflin-St Jeor is considered the most reliable for most people. Katch-McArdle can be more accurate for lean people who know their body fat percentage."}}, {"@type": "Question", "name": "Is BMR the same as RMR?", "acceptedAnswer": {"@type": "Answer", "text": "They are close. BMR is measured under strict resting conditions, while resting metabolic rate (RMR) is measured more casually and is usually slightly higher."}}, {"@type": "Question", "name": "Should I eat my BMR in calories?", "acceptedAnswer": {"@type": "Answer", "text": "Not as a target. It covers only resting needs. Your daily needs, or TDEE, are higher because you move and exercise."}}, {"@type": "Question", "name": "How can I increase my BMR?", "acceptedAnswer": {"@type": "Answer", "text": "Build muscle with strength training, eat enough protein and sleep well. Avoid very low calorie diets, which can lower it."}}]}]</script>
+</head>
+<body data-tool="bmr">
+<header class="top">
+  <a class="brand" href="index.html">Calories Calculator</a>
+  <nav aria-label="Main"><a href="index.html">Calorie</a><a href="bmi-calculator.html">BMI</a><a href="tdee-calculator.html" aria-current="page">TDEE</a><a href="protein-calculator.html">Protein</a><a href="water-intake-calculator.html">Water</a><a href="food-calories.html">Foods</a></nav>
+</header>
+<main>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>BMR Calculator</span></nav>
+<section class="tool">
+  <div class="tool-form">
+    <h1>BMR calculator</h1>
+    <p class="lede">Your basal metabolic rate is the energy your body burns at rest. Choose a formula, enter your details, and compare the results.</p>
+    <form id="calc" novalidate>
+      <div class="seg" role="radiogroup" aria-label="Units"><input type="radio" name="units" id="u-metric" value="metric" checked><label for="u-metric">cm / kg</label><input type="radio" name="units" id="u-imp" value="imperial"><label for="u-imp">ft-in / lb</label></div><div class="seg" role="radiogroup" aria-label="Sex"><input type="radio" name="sex" id="s-f" value="female" checked><label for="s-f">Female</label><input type="radio" name="sex" id="s-m" value="male"><label for="s-m">Male</label></div><div class="grid"><div class="field"><label for="age">Age</label><input id="age" type="number" inputmode="numeric" min="15" max="90" placeholder="28"><span class="unit">years</span></div><div class="field" id="h-metric"><label for="cm">Height</label><input id="cm" type="number" inputmode="decimal" placeholder="165"><span class="unit">cm</span></div><div class="field two" id="h-imp" hidden><label for="ft">Height</label><input id="ft" type="number" inputmode="numeric" placeholder="5"><span class="unit">ft</span><input id="inch" type="number" inputmode="decimal" aria-label="Inches" placeholder="6"><span class="unit">in</span></div><div class="field"><label for="wt">Weight</label><input id="wt" type="number" inputmode="decimal" placeholder="64"><span class="unit wu">kg</span></div></div><div class="field block"><label for="fm">Formula</label><select id="fm"><option value="mifflin" selected>Mifflin-St Jeor (recommended)</option><option value="harris">Revised Harris-Benedict</option><option value="katch">Katch-McArdle (needs body fat %)</option></select></div><div class="field" id="bf-wrap" hidden><label for="bf">Body fat percentage</label><input id="bf" type="number" inputmode="decimal" placeholder="22"><span class="unit">%</span></div><div class="field block"></div>
+      <p class="error" id="err" role="alert"></p>
+      <div class="actions"><button type="submit" class="btn">Calculate</button><button type="button" class="link" id="reset">Clear</button></div>
+    </form>
+  </div>
+  <aside class="tool-result" aria-live="polite"><div id="res"><p class="empty">Your BMR will appear here.</p></div></aside>
+</section>
+<section class="wrap"><article class="guide"><h2>What is BMR?</h2>
+<p>Basal metabolic rate is the number of calories your body needs to stay alive while resting: breathing, circulating blood, keeping your temperature steady and repairing cells. For most people it makes up 60 to 70 percent of the calories they burn in a day.</p>
+<h2>The three formulas</h2>
+<div class="table-scroll"><table><thead><tr><th>Formula</th><th>Equation (W kg, H cm, A years)</th><th>Best for</th></tr></thead><tbody><tr><td>Mifflin-St Jeor (1990)</td><td>Men: 10W + 6.25H − 5A + 5<br>Women: 10W + 6.25H − 5A − 161</td><td>Most adults</td></tr><tr><td>Revised Harris-Benedict (1984)</td><td>Men: 88.362 + 13.397W + 4.799H − 5.677A<br>Women: 447.593 + 9.247W + 3.098H − 4.330A</td><td>Comparison with older tables</td></tr><tr><td>Katch-McArdle</td><td>370 + 21.6 × lean body mass (kg)</td><td>Lean people who know their body fat</td></tr></tbody></table></div>
+<p>Mifflin-St Jeor is generally the most accurate for the general population and is the one this site uses elsewhere. Katch-McArdle can be better if you know your body fat percentage, because it accounts for muscle, which burns more energy than fat.</p>
+<h2>What affects BMR</h2>
+<ul><li><strong>Body size.</strong> A larger body burns more energy at rest.</li><li><strong>Muscle mass.</strong> Muscle uses more energy than fat, even when you are still.</li><li><strong>Age.</strong> BMR drifts down with age, mostly through loss of muscle.</li><li><strong>Sex.</strong> Men usually have a higher BMR because they carry more lean mass.</li><li><strong>Hormones and health.</strong> Thyroid problems, illness and some medicines change it.</li></ul>
+<h2>Can you raise your BMR?</h2>
+<p>Only modestly. Building muscle through strength training raises it a little, and getting enough protein and sleep helps protect it. Crash dieting does the opposite, because losing muscle lowers your BMR. Do not eat below your BMR for long periods without medical supervision.</p>
+<h2>From BMR to daily calories</h2>
+<p>BMR is not the number to eat to. Multiply it by an activity factor to get your <a href="tdee-calculator.html">TDEE</a>, then adjust for your goal with the <a href="index.html">calorie calculator</a>.</p><p class="meta-note">Last reviewed December 2026. Estimates only, not medical advice. See our <a href="disclaimer.html">medical disclaimer</a>.</p></article></section>
+<section class="band" id="faq">
+  <div class="wrap narrow">
+    <h2>Frequently asked questions</h2>
+    <details><summary>What is a normal BMR?</summary><p>It varies with size, age and sex. Many adult women fall between about 1,200 and 1,600 kcal and many adult men between 1,500 and 2,000 kcal.</p></details>
+    <details><summary>Which BMR formula is most accurate?</summary><p>Mifflin-St Jeor is considered the most reliable for most people. Katch-McArdle can be more accurate for lean people who know their body fat percentage.</p></details>
+    <details><summary>Is BMR the same as RMR?</summary><p>They are close. BMR is measured under strict resting conditions, while resting metabolic rate (RMR) is measured more casually and is usually slightly higher.</p></details>
+    <details><summary>Should I eat my BMR in calories?</summary><p>Not as a target. It covers only resting needs. Your daily needs, or TDEE, are higher because you move and exercise.</p></details>
+    <details><summary>How can I increase my BMR?</summary><p>Build muscle with strength training, eat enough protein and sleep well. Avoid very low calorie diets, which can lower it.</p></details>
+  </div>
+</section>
+<section class="wrap related">
+  <h2>Related tools</h2>
+  <div class="cards"><a href="index.html"><strong>Calorie Calculator</strong><span>Daily calories and macros for your goal</span></a><a href="tdee-calculator.html"><strong>TDEE Calculator</strong><span>Total daily energy expenditure by activity level</span></a><a href="protein-calculator.html"><strong>Protein Calculator</strong><span>How many grams of protein you need</span></a><a href="calorie-deficit-calculator.html"><strong>Calorie Deficit Calculator</strong><span>Plan the pace and date of your weight loss</span></a></div>
+</section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div><h2 class="fh">Calculators</h2><ul><li><a href="index.html">Calorie Calculator</a></li><li><a href="bmi-calculator.html">BMI Calculator</a></li><li><a href="tdee-calculator.html">TDEE Calculator</a></li><li><a href="bmr-calculator.html">BMR Calculator</a></li><li><a href="protein-calculator.html">Protein Calculator</a></li><li><a href="water-intake-calculator.html">Water Intake Calculator</a></li><li><a href="calorie-deficit-calculator.html">Calorie Deficit Calculator</a></li><li><a href="calorie-meal-plans.html">1200, 1500 and 2000 Calorie Meal Plans</a></li></ul></div>
+    <div><h2 class="fh">Food calories</h2><ul><li><a href="food-calories.html">All food calories</a></li><li><a href="calories-in-roti.html">Calories in roti</a></li><li><a href="calories-in-rice.html">Calories in rice</a></li><li><a href="calories-in-egg.html">Calories in an egg</a></li><li><a href="calories-in-dal.html">Calories in dal</a></li><li><a href="calories-in-paneer.html">Calories in paneer</a></li></ul></div>
+    <div><h2 class="fh">Site</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy policy</a></li><li><a href="terms.html">Terms and conditions</a></li><li><a href="disclaimer.html">Medical disclaimer</a></li><li><a href="#" id="cookie-settings">Cookie settings</a></li></ul></div>
+  </div>
+  <div class="wrap foot-note">
+    <p><strong>Calories Calculator</strong> gives estimates for general information only. It is not medical advice. Please consult a doctor or registered dietitian before making big changes to your diet.</p>
+    <p class="small">&copy; <span id="yr">2026</span> Calories Calculator</p>
+  </div>
+</footer>
+<script src="tools.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>

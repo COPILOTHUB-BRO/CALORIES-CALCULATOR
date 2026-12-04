@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://username.github.io/caloriewise/sitemap.xml
+Sitemap: https://copilothub-bro.github.io/CALORIES-CALCULATOR-/sitemap.xml

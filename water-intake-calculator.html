@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Intake Calculator: How Much Water Should I Drink a Day?</title>
+<meta name="description" content="Free water intake calculator. Find how many litres or glasses of water you need a day based on your weight, exercise and climate.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#EEF2EA">
+<meta property="og:title" content="Water Intake Calculator: How Much Water Should I Drink a Day?">
+<meta property="og:description" content="Free water intake calculator. Find how many litres or glasses of water you need a day based on your weight, exercise and climate.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calories Calculator">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/social-preview.png">
+<meta property="og:image" content="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calories Calculator: free calorie, BMI, TDEE, protein and water tools">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:url" content="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/water-intake-calculator.html">
+<link rel="canonical" href="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/water-intake-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap"></noscript>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Water Intake Calculator", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "description": "Free water intake calculator. Find how many litres or glasses of water you need a day based on your weight, exercise and climate.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many litres of water should I drink a day?", "acceptedAnswer": {"@type": "Answer", "text": "Most adults need about 2 to 3 litres of total fluid a day, depending on weight, activity and climate. Some of that comes from food."}}, {"@type": "Question", "name": "Does tea or coffee count as water?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Moderate amounts of tea and coffee contribute to your fluid intake. Water is still the best choice most of the time."}}, {"@type": "Question", "name": "How many glasses of water is 2 litres?", "acceptedAnswer": {"@type": "Answer", "text": "About eight glasses of 250 ml each."}}, {"@type": "Question", "name": "Do I need to drink 8 glasses a day?", "acceptedAnswer": {"@type": "Answer", "text": "Not as a fixed rule. Your needs depend on your body and your day, which is why a personal estimate is more useful."}}, {"@type": "Question", "name": "Does drinking water help with weight loss?", "acceptedAnswer": {"@type": "Answer", "text": "It can help a little by replacing sugary drinks and sometimes by reducing hunger before meals, but it is not a weight loss method on its own."}}]}]</script>
+</head>
+<body data-tool="water">
+<header class="top">
+  <a class="brand" href="index.html">Calories Calculator</a>
+  <nav aria-label="Main"><a href="index.html">Calorie</a><a href="bmi-calculator.html">BMI</a><a href="tdee-calculator.html">TDEE</a><a href="protein-calculator.html">Protein</a><a href="water-intake-calculator.html" aria-current="page">Water</a><a href="food-calories.html">Foods</a></nav>
+</header>
+<main>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Water Intake Calculator</span></nav>
+<section class="tool">
+  <div class="tool-form">
+    <h1>Daily water intake calculator</h1>
+    <p class="lede">Enter your weight, how long you exercise and your climate to see how much fluid you need in a day.</p>
+    <form id="calc" novalidate>
+      <div class="seg" role="radiogroup" aria-label="Units"><input type="radio" name="units" id="u-metric" value="metric" checked><label for="u-metric">cm / kg</label><input type="radio" name="units" id="u-imp" value="imperial"><label for="u-imp">ft-in / lb</label></div><div class="grid g2"><div class="field"><label for="wt">Weight</label><input id="wt" type="number" inputmode="decimal" placeholder="64"><span class="unit wu">kg</span></div><div class="field"><label for="ex">Exercise</label><input id="ex" type="number" inputmode="numeric" min="0" max="300" placeholder="30"><span class="unit">min/day</span></div></div><div class="field block"><label for="clim">Where you live</label><select id="clim"><option value="0" selected>Mild or air-conditioned</option><option value="0.5">Hot or humid</option><option value="0.25">Hot dry or high altitude</option></select></div>
+      <p class="error" id="err" role="alert"></p>
+      <div class="actions"><button type="submit" class="btn">Calculate</button><button type="button" class="link" id="reset">Clear</button></div>
+    </form>
+  </div>
+  <aside class="tool-result" aria-live="polite"><div id="res"><p class="empty">Your daily fluid target will appear here.</p></div></aside>
+</section>
+<section class="wrap"><article class="guide"><h2>How much water should you drink?</h2>
+<p>There is no single number that suits everyone. A common starting point is about 33 ml of fluid per kilogram of body weight each day, plus extra for exercise and heat. For a 65 kg adult that is roughly 2.1 litres before exercise.</p>
+<h2>How this calculator works</h2>
+<ul><li>Base need: weight in kg × 0.033 litres.</li><li>Exercise: add about 0.35 litres for every 30 minutes of activity.</li><li>Climate: add 0.25 to 0.5 litres for hot, humid or high altitude conditions.</li></ul>
+<p>About 20 percent of your fluid typically comes from food, so the amount you need to drink is a little lower than the total. Tea, coffee, milk, buttermilk, soup, fruit and vegetables all count.</p>
+<h2>Who needs more</h2>
+<ul><li>People who sweat a lot, in work or sport, especially in summer.</li><li>Anyone with fever, vomiting or diarrhoea.</li><li>Pregnant and breastfeeding women, who need extra and should follow their doctor.</li><li>People who eat a high-protein or high-fibre diet, which needs more water for digestion.</li></ul>
+<h2>Signs you are drinking enough</h2>
+<p>The easiest check is urine colour. Pale straw yellow is a good sign. Dark yellow suggests you need more, and completely clear all day may mean you are drinking more than necessary. Thirst, headaches, tiredness and dry lips can all be signs of mild dehydration.</p>
+<h2>Can you drink too much?</h2>
+<p>Yes, though it is uncommon. Drinking very large amounts in a short time can dilute sodium in the blood. Spread your water through the day and sip rather than gulping litres at once. If you have kidney, heart or liver problems, or take medicines that affect fluid balance, follow your doctor's advice rather than this estimate.</p><p class="meta-note">Last reviewed December 2026. Estimates only, not medical advice. See our <a href="disclaimer.html">medical disclaimer</a>.</p></article></section>
+<section class="band" id="faq">
+  <div class="wrap narrow">
+    <h2>Frequently asked questions</h2>
+    <details><summary>How many litres of water should I drink a day?</summary><p>Most adults need about 2 to 3 litres of total fluid a day, depending on weight, activity and climate. Some of that comes from food.</p></details>
+    <details><summary>Does tea or coffee count as water?</summary><p>Yes. Moderate amounts of tea and coffee contribute to your fluid intake. Water is still the best choice most of the time.</p></details>
+    <details><summary>How many glasses of water is 2 litres?</summary><p>About eight glasses of 250 ml each.</p></details>
+    <details><summary>Do I need to drink 8 glasses a day?</summary><p>Not as a fixed rule. Your needs depend on your body and your day, which is why a personal estimate is more useful.</p></details>
+    <details><summary>Does drinking water help with weight loss?</summary><p>It can help a little by replacing sugary drinks and sometimes by reducing hunger before meals, but it is not a weight loss method on its own.</p></details>
+  </div>
+</section>
+<section class="wrap related">
+  <h2>Related tools</h2>
+  <div class="cards"><a href="index.html"><strong>Calorie Calculator</strong><span>Daily calories and macros for your goal</span></a><a href="bmi-calculator.html"><strong>BMI Calculator</strong><span>Body mass index and healthy weight range</span></a><a href="protein-calculator.html"><strong>Protein Calculator</strong><span>How many grams of protein you need</span></a><a href="calorie-deficit-calculator.html"><strong>Calorie Deficit Calculator</strong><span>Plan the pace and date of your weight loss</span></a></div>
+</section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div><h2 class="fh">Calculators</h2><ul><li><a href="index.html">Calorie Calculator</a></li><li><a href="bmi-calculator.html">BMI Calculator</a></li><li><a href="tdee-calculator.html">TDEE Calculator</a></li><li><a href="bmr-calculator.html">BMR Calculator</a></li><li><a href="protein-calculator.html">Protein Calculator</a></li><li><a href="water-intake-calculator.html">Water Intake Calculator</a></li><li><a href="calorie-deficit-calculator.html">Calorie Deficit Calculator</a></li><li><a href="calorie-meal-plans.html">1200, 1500 and 2000 Calorie Meal Plans</a></li></ul></div>
+    <div><h2 class="fh">Food calories</h2><ul><li><a href="food-calories.html">All food calories</a></li><li><a href="calories-in-roti.html">Calories in roti</a></li><li><a href="calories-in-rice.html">Calories in rice</a></li><li><a href="calories-in-egg.html">Calories in an egg</a></li><li><a href="calories-in-dal.html">Calories in dal</a></li><li><a href="calories-in-paneer.html">Calories in paneer</a></li></ul></div>
+    <div><h2 class="fh">Site</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy policy</a></li><li><a href="terms.html">Terms and conditions</a></li><li><a href="disclaimer.html">Medical disclaimer</a></li><li><a href="#" id="cookie-settings">Cookie settings</a></li></ul></div>
+  </div>
+  <div class="wrap foot-note">
+    <p><strong>Calories Calculator</strong> gives estimates for general information only. It is not medical advice. Please consult a doctor or registered dietitian before making big changes to your diet.</p>
+    <p class="small">&copy; <span id="yr">2026</span> Calories Calculator</p>
+  </div>
+</footer>
+<script src="tools.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>

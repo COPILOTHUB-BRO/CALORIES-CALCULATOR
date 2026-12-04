@@ -1,687 +1,273 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CalorieWise — Understand Your Daily Energy Needs | Free Calorie Calculator</title>
-  <meta
-    name="description"
-    content="Estimate your adult Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE) with CalorieWise using the Mifflin-St Jeor equation. Free, private, and browser-based."
-  />
-  <meta name="keywords" content="CalorieWise, daily calorie calculator, BMR calculator, TDEE calculator, Mifflin-St Jeor, energy expenditure" />
-  <meta name="author" content="CalorieWise" />
-  <meta name="theme-color" content="#0A1628" />
-
-  <!-- Open Graph Metadata -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="CalorieWise — Understand Your Daily Energy Needs" />
-  <meta
-    property="og:description"
-    content="Simple, free, privacy-friendly adult calorie and TDEE estimator running 100% locally in your browser."
-  />
-  <meta property="og:site_name" content="CalorieWise" />
-
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="stylesheet" href="./assets/css/style.css" />
-  <script src="./assets/js/app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calorie Calculator: Daily Calories, BMR, TDEE and Macros (Free)</title>
+<meta name="description" content="Free calorie calculator. Find your BMR, maintenance calories and daily target for weight loss or gain, plus protein, carbs and fat in grams.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#EEF2EA">
+<meta property="og:title" content="Calorie Calculator: Daily Calories, BMR, TDEE and Macros">
+<meta property="og:description" content="Work out your daily calories and macros in under a minute. Free, private, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calories Calculator">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/social-preview.png">
+<meta property="og:image" content="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calories Calculator: free calorie, BMI, TDEE, protein and water tools">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:url" content="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/">
+<link rel="canonical" href="https://copilothub-bro.github.io/CALORIES-CALCULATOR-/">
+<meta name="twitter:title" content="Calorie Calculator: Daily Calories, BMR, TDEE and Macros">
+<meta name="twitter:description" content="Free daily calorie and macro calculator. Metric and imperial.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap"></noscript>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Calories Calculator", "inLanguage": "en"}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "Calories Calculator", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "description": "Calculates BMR, maintenance calories, daily calorie target and macronutrient split.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many calories should I eat in a day?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your age, sex, height, weight and how active you are. As a rough guide, many adult women maintain their weight on about 1,800 to 2,200 kcal a day and many adult men on about 2,200 to 2,800 kcal. The calculator above gives you a number based on your own details, which is far more useful than an average."}}, {"@type": "Question", "name": "How many calories should I eat to lose weight?", "acceptedAnswer": {"@type": "Answer", "text": "Start with your maintenance calories and subtract about 500 a day. That usually means losing around half a kilo (about 1 lb) a week. Do not go below 1,200 kcal (women) or 1,500 kcal (men) unless a doctor or dietitian has told you to."}}, {"@type": "Question", "name": "What is a calorie deficit?", "acceptedAnswer": {"@type": "Answer", "text": "A calorie deficit means eating fewer calories than your body uses. Your body makes up the difference from stored energy, mostly body fat. A moderate deficit of 300 to 500 kcal a day is easier to keep up than a crash diet."}}, {"@type": "Question", "name": "What is BMR?", "acceptedAnswer": {"@type": "Answer", "text": "BMR stands for basal metabolic rate. It is the energy your body burns at complete rest to keep your heart beating, your lungs working and your organs running. For most people it is 60 to 70 percent of the calories they burn in a day."}}, {"@type": "Question", "name": "What is the difference between BMR and TDEE?", "acceptedAnswer": {"@type": "Answer", "text": "BMR is what you burn lying still. TDEE, or total daily energy expenditure, is BMR plus everything you do on top: walking, work, exercise and digesting food. TDEE is the figure that matters when you plan your daily calories, and it appears as maintenance calories in the results."}}, {"@type": "Question", "name": "Which formula does this calorie calculator use?", "acceptedAnswer": {"@type": "Answer", "text": "It uses the Mifflin-St Jeor equation to estimate BMR, then multiplies by an activity factor between 1.2 and 1.9 to get maintenance calories. Mifflin-St Jeor is widely used by dietitians and is generally considered more reliable than the older Harris-Benedict formula."}}, {"@type": "Question", "name": "How accurate is a calorie calculator?", "acceptedAnswer": {"@type": "Answer", "text": "Every calculator gives an estimate. Real needs can differ by a few hundred calories from person to person. Follow the result for two to three weeks, track your weight, and adjust by 100 to 150 kcal if it is not moving as expected."}}, {"@type": "Question", "name": "Can I use pounds and feet instead of kilograms and centimetres?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the unit switch at the top of the calculator to move between cm / kg and ft-in / lb. The result is the same either way."}}, {"@type": "Question", "name": "How much protein do I need each day?", "acceptedAnswer": {"@type": "Answer", "text": "The general adult recommendation is about 0.8 g per kg of body weight. People who exercise regularly or are trying to lose weight often do better on 1.6 to 1.8 g per kg, which helps protect muscle. This calculator uses that higher range for its protein target."}}, {"@type": "Question", "name": "Is it safe to eat 1,200 calories a day?", "acceptedAnswer": {"@type": "Answer", "text": "For many people it is too low to sustain. It can leave you tired, hungry and short of nutrients. A smaller deficit you can keep up for months is safer and usually works better. If you are thinking about eating less than 1,200 kcal, speak to a doctor first."}}, {"@type": "Question", "name": "How many calories are in an egg, a banana or a slice of bread?", "acceptedAnswer": {"@type": "Answer", "text": "A large boiled egg has about 78 kcal, a medium banana about 105 kcal, and a slice of whole wheat bread about 80 kcal. See the food tables on this page for more."}}, {"@type": "Question", "name": "How many calories are in one roti?", "acceptedAnswer": {"@type": "Answer", "text": "A plain medium roti has about 100 kcal. A teaspoon of ghee adds roughly 40 to 45 kcal, and a paratha cooked with oil can reach 200 to 300 kcal."}}, {"@type": "Question", "name": "Can I lose weight eating Indian food?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You do not need to give up dal, roti, sabzi or curd. What matters is portion size, how much oil or ghee goes into cooking, and how often you eat fried snacks and sweets. One katori of rice or two rotis per meal, plenty of vegetables and dal for protein usually keeps the numbers in range."}}, {"@type": "Question", "name": "How often should I recalculate my calories?", "acceptedAnswer": {"@type": "Answer", "text": "Do it again every time your weight changes by about 4 to 5 kg (9 to 11 lb), or when your routine changes, such as starting regular workouts or moving to a desk job."}}, {"@type": "Question", "name": "Is this calculator suitable for pregnancy or children?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is meant for healthy adults. If you are pregnant, breastfeeding, under 18, or managing a condition such as diabetes, thyroid disease or an eating disorder, please get advice from a doctor or registered dietitian."}}, {"@type": "Question", "name": "Do you save my personal details?", "acceptedAnswer": {"@type": "Answer", "text": "No. All calculations happen in your browser. Your last entries are stored only on your own device so you do not have to retype them, and you can clear them with the Clear button."}}]}]</script>
+<style>
+.guide{max-width:720px}
+.guide h2{margin-top:1.8em}
+.guide h2:first-child{margin-top:0}
+.guide h3{font-size:1.1rem;margin:1.4em 0 .2em}
+.guide p,.guide li{max-width:65ch}
+.guide ul{padding-left:1.2rem}
+.guide li{margin-bottom:.4rem}
+.meta-note{color:var(--muted);font-size:.9rem;margin-top:1.8em}
+.tt{font-size:1.1rem;margin:1.6em 0 .6em}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="top">
+  <a class="brand" href="index.html">Calories Calculator</a>
+  <nav aria-label="Main"><a href="index.html" aria-current="page">Calorie</a><a href="bmi-calculator.html">BMI</a><a href="tdee-calculator.html">TDEE</a><a href="protein-calculator.html">Protein</a><a href="water-intake-calculator.html">Water</a><a href="food-calories.html">Foods</a></nav>
+</header>
 
-  <!-- Sticky Navigation Bar -->
-  <header class="site-header" id="top">
-    <div class="container nav-container">
-      <a href="#home" class="brand" aria-label="CalorieWise Home">
-        <span class="brand-logo" aria-hidden="true">
-          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="36" height="36" rx="10" fill="#0A1628" />
-            <path d="M20.5 6L11 19.5H17.5L15.5 30L25 16.5H18.5L20.5 6Z" fill="#22C55E" />
-            <circle cx="27" cy="9" r="3.5" fill="#F97316" />
-          </svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">Calorie<span class="accent-green">Wise</span></span>
-        </span>
-      </a>
+<main>
+<section class="tool" id="calculator">
+  <div class="tool-form">
+    <h1>How many calories does your body need each day?</h1>
+    <p class="lede">Enter your details, pick a goal, and get a daily target with protein, carbs and fat worked out in grams.</p>
 
-      <nav class="nav-menu" id="nav-menu" aria-label="Primary Navigation">
-        <ul class="nav-list">
-          <li><a href="#home" class="nav-link">Home</a></li>
-          <li><a href="#calculator" class="nav-link">Calculator</a></li>
-          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
-          <li><a href="#faq" class="nav-link">FAQ</a></li>
-          <li><a href="#about" class="nav-link">About</a></li>
-        </ul>
-      </nav>
+    <form id="calc" novalidate>
+      <div class="seg" role="radiogroup" aria-label="Units">
+        <input type="radio" name="units" id="u-metric" value="metric" checked><label for="u-metric">cm / kg</label>
+        <input type="radio" name="units" id="u-imp" value="imperial"><label for="u-imp">ft-in / lb</label>
+      </div>
 
-      <div class="nav-actions">
-        <button
-          type="button"
-          class="theme-toggle"
-          id="theme-toggle"
-          aria-label="Switch between dark and light mode"
-          aria-pressed="false"
-        >
-          <span class="theme-icon" aria-hidden="true">🌙</span>
-          <span class="theme-label">Dark</span>
-        </button>
+      <div class="seg" role="radiogroup" aria-label="Sex">
+        <input type="radio" name="sex" id="s-f" value="female" checked><label for="s-f">Female</label>
+        <input type="radio" name="sex" id="s-m" value="male"><label for="s-m">Male</label>
+      </div>
 
-        <a href="#calculator" class="btn btn-primary btn-sm nav-cta">Calculate Now</a>
+      <div class="grid">
+        <div class="field"><label for="age">Age</label><input id="age" type="number" inputmode="numeric" min="15" max="90" placeholder="28"><span class="unit">years</span></div>
+        <div class="field" id="h-metric"><label for="cm">Height</label><input id="cm" type="number" inputmode="decimal" placeholder="165"><span class="unit">cm</span></div>
+        <div class="field two" id="h-imp" hidden><label for="ft">Height</label><input id="ft" type="number" inputmode="numeric" placeholder="5"><span class="unit">ft</span><input id="inch" type="number" inputmode="decimal" aria-label="Inches" placeholder="6"><span class="unit">in</span></div>
+        <div class="field"><label for="wt">Weight</label><input id="wt" type="number" inputmode="decimal" placeholder="64"><span class="unit" id="wt-unit">kg</span></div>
+      </div>
 
-        <button
-          type="button"
-          class="hamburger"
-          id="hamburger-btn"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-          aria-controls="nav-menu"
-        >
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-        </button>
+      <div class="field block">
+        <label for="act">How active are you in a normal week?</label>
+        <select id="act">
+          <option value="1.2">Desk job, little exercise</option>
+          <option value="1.375">Light: walks or workouts 1 to 3 days</option>
+          <option value="1.55" selected>Moderate: exercise 3 to 5 days</option>
+          <option value="1.725">Active: hard exercise 6 to 7 days</option>
+          <option value="1.9">Very active: physical job plus training</option>
+        </select>
+      </div>
+
+      <div class="field block">
+        <label for="goal">Goal</label>
+        <select id="goal">
+          <option value="lose">Lose weight steadily</option>
+          <option value="maintain" selected>Stay where I am</option>
+          <option value="gain">Gain weight</option>
+        </select>
+      </div>
+
+      <p class="error" id="err" role="alert"></p>
+      <div class="actions">
+        <button type="submit" class="btn">Calculate my calories</button>
+        <button type="button" class="link" id="reset">Clear</button>
+      </div>
+    </form>
+  </div>
+
+  <aside class="tool-result" aria-live="polite">
+    <div class="plate">
+      <svg viewBox="0 0 200 200" role="img" aria-label="Macro split chart">
+        <circle cx="100" cy="100" r="80" class="ring-bg"/>
+        <circle cx="100" cy="100" r="80" class="seg-p" id="rp"/>
+        <circle cx="100" cy="100" r="80" class="seg-c" id="rc"/>
+        <circle cx="100" cy="100" r="80" class="seg-f" id="rf"/>
+      </svg>
+      <div class="plate-center">
+        <strong id="kcal">&mdash;</strong>
+        <span id="kcal-label">kcal a day</span>
       </div>
     </div>
-  </header>
+    <p class="empty" id="empty">Your daily target and macro split will appear here.</p>
+    <dl class="macros" id="out" hidden>
+      <div><dt><i class="dot p"></i>Protein</dt><dd id="gp"></dd></div>
+      <div><dt><i class="dot c"></i>Carbs</dt><dd id="gc"></dd></div>
+      <div><dt><i class="dot f"></i>Fat</dt><dd id="gf"></dd></div>
+    </dl>
+    <ul class="facts" id="facts" hidden>
+      <li><span>Resting (BMR)</span><b id="bmr"></b></li>
+      <li><span>To maintain weight</span><b id="tdee"></b></li>
+      <li><span>Expected change</span><b id="wk"></b></li>
+    </ul>
+    <div id="levels" hidden><p class="lv-title">Your target at each activity level</p><table class="lv"><tbody id="lv-body"></tbody></table></div>
+    <p class="note" id="note"></p>
+  </aside>
+</section>
 
-  <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero-section" id="home">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <span class="eyebrow">
-            <span class="dot-orange" aria-hidden="true"></span>
-            Understand Your Daily Energy Needs.
-          </span>
-          <h1>Calculate Your Daily Calorie Needs</h1>
-          <p class="hero-subtitle">
-            Discover an estimate of your daily energy requirements with our simple and free calorie calculator.
-          </p>
+<section class="wrap related">
+  <h2>More calculators and guides</h2>
+  <div class="cards"><a href="bmi-calculator.html"><strong>BMI Calculator</strong><span>Body mass index and healthy weight range</span></a><a href="tdee-calculator.html"><strong>TDEE Calculator</strong><span>Total daily energy expenditure by activity level</span></a><a href="bmr-calculator.html"><strong>BMR Calculator</strong><span>Resting calories with three formulas</span></a><a href="protein-calculator.html"><strong>Protein Calculator</strong><span>How many grams of protein you need</span></a><a href="water-intake-calculator.html"><strong>Water Intake Calculator</strong><span>Daily fluids for your weight and activity</span></a><a href="calorie-deficit-calculator.html"><strong>Calorie Deficit Calculator</strong><span>Plan the pace and date of your weight loss</span></a><a href="calorie-meal-plans.html"><strong>1200, 1500 and 2000 Calorie Meal Plans</strong><span>Sample days of eating at three targets</span></a></div>
+</section>
 
-          <div class="hero-cta-row">
-            <a href="#calculator" class="btn btn-primary">
-              <span>Calculate Now</span>
-              <span aria-hidden="true">→</span>
-            </a>
-            <a href="#how-it-works" class="btn btn-secondary">Learn How It Works</a>
-          </div>
+<section class="band" id="method">
+  <div class="wrap narrow">
+    <h2>How the number is worked out</h2>
+    <p>We first estimate your <strong>BMR</strong>, the calories your body burns lying still, using the Mifflin-St Jeor equation. That figure is multiplied by an activity factor to get your <strong>maintenance calories</strong>. For weight loss we subtract 500 a day, which is roughly half a kilo a week. For gain we add 400.</p>
+    <p>We never go below 1,200 kcal for women or 1,500 kcal for men. Protein is set at about 1.6 to 1.8 g per kg of body weight, fat at a quarter of calories, and carbs fill the rest.</p>
+  </div>
+</section>
 
-          <div class="badge-row" role="list" aria-label="Key benefits">
-            <span class="trust-badge" role="listitem">
-              <span class="badge-icon" aria-hidden="true">✓</span>
-              Free to Use
-            </span>
-            <span class="trust-badge" role="listitem">
-              <span class="badge-icon" aria-hidden="true">⚡</span>
-              No Signup Required
-            </span>
-            <span class="trust-badge" role="listitem">
-              <span class="badge-icon" aria-hidden="true">🔒</span>
-              Privacy Friendly
-            </span>
-          </div>
-        </div>
+<section class="wrap" id="guide">
+  <div class="guide">
+    <h2>What your calorie numbers mean</h2>
+    <p>The calculator gives you three numbers, and each answers a different question.</p>
+    <h3>BMR: what your body burns at rest</h3>
+    <p>This is the minimum energy needed to stay alive. Eating far below it for long periods leads to weakness, poor sleep and loss of muscle.</p>
+    <h3>Maintenance calories: what keeps your weight steady</h3>
+    <p>Your BMR plus the energy you use moving around, working and exercising. If you eat this much on average, your weight should stay about the same.</p>
+    <h3>Goal calories: your daily target</h3>
+    <p>For weight loss this sits about 500 kcal under maintenance. For weight gain it sits about 400 kcal over. Small, steady changes are easier to stick with than big ones.</p>
 
-        <div class="hero-visual" aria-hidden="true">
-          <div class="visual-card">
-            <svg viewBox="0 0 420 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="fitness-illustration">
-              <rect x="18" y="18" width="384" height="284" rx="24" fill="currentColor" class="svg-panel" />
-              <circle cx="335" cy="78" r="46" fill="#22C55E" fill-opacity="0.14" />
-              <circle cx="85" cy="245" r="54" fill="#F97316" fill-opacity="0.14" />
+    <h2>Choosing your activity level</h2>
+    <p>This is the setting people get wrong most often. Pick the level that matches your usual week, not your best week.</p>
+    <ul>
+      <li><strong>Desk job, little exercise:</strong> you sit most of the day and rarely work out.</li>
+      <li><strong>Light:</strong> a few walks or short workouts, one to three days a week.</li>
+      <li><strong>Moderate:</strong> proper exercise three to five days a week.</li>
+      <li><strong>Active:</strong> hard training six or seven days a week.</li>
+      <li><strong>Very active:</strong> a physical job on top of regular training.</li>
+    </ul>
+    <p>If you are unsure between two levels, choose the lower one. Overestimating activity is the usual reason a diet seems to stop working.</p>
 
-              <!-- Energy Pulse Ring -->
-              <circle cx="145" cy="145" r="68" stroke="#22C55E" stroke-width="10" stroke-dasharray="310 427" stroke-linecap="round" transform="rotate(-90 145 145)" />
-              <circle cx="145" cy="145" r="48" stroke="#F97316" stroke-width="8" stroke-dasharray="170 301" stroke-linecap="round" transform="rotate(-90 145 145)" />
-              <path d="M148 122L133 147H145L142 168L157 143H145L148 122Z" fill="#22C55E" />
+    <h2>Protein, carbs and fat</h2>
+    <p>Calories set how much you eat. Macros describe what it is made of. Protein keeps you full and protects muscle. Carbohydrates fuel daily activity and training. Fat supports hormones and helps you absorb vitamins. The calculator gives a balanced split in grams: protein per kilo of body weight, about a quarter of calories from fat, and carbs for the rest.</p>
 
-              <!-- Metrics Cards -->
-              <rect x="236" y="74" width="136" height="62" rx="14" class="svg-mini-card" />
-              <circle cx="260" cy="105" r="12" fill="#22C55E" fill-opacity="0.2" />
-              <path d="M256 105H264M260 101V109" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round" />
-              <rect x="280" y="92" width="72" height="8" rx="4" fill="#22C55E" fill-opacity="0.7" />
-              <rect x="280" y="108" width="52" height="7" rx="3.5" fill="#94A3B8" fill-opacity="0.5" />
+    <h2>Getting more from your result</h2>
+    <ul>
+      <li>Weigh yourself at the same time each morning and look at the weekly average, not a single day.</li>
+      <li>Give any target two to three weeks before you change it. Water weight can hide real progress.</li>
+      <li>Keep protein steady at every meal: eggs, dal, paneer, yogurt, chicken, fish, tofu or beans.</li>
+      <li>Measure cooking oil, butter and ghee for a few days. They are the calories people underestimate most.</li>
+      <li>Liquid calories add up quickly: juice, sweetened tea or coffee, soft drinks and alcohol.</li>
+      <li>Recalculate whenever your weight or activity changes noticeably.</li>
+    </ul>
 
-              <rect x="236" y="152" width="136" height="62" rx="14" class="svg-mini-card" />
-              <circle cx="260" cy="183" r="12" fill="#F97316" fill-opacity="0.2" />
-              <path d="M254 186L259 180L262 184L266 178" stroke="#F97316" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-              <rect x="280" y="170" width="76" height="8" rx="4" fill="#F97316" fill-opacity="0.75" />
-              <rect x="280" y="186" width="46" height="7" rx="3.5" fill="#94A3B8" fill-opacity="0.5" />
+    <h2>Common mistakes</h2>
+    <ul>
+      <li>Cutting calories too hard, then quitting after two weeks.</li>
+      <li>Ignoring weekends. Two loose days can erase a five-day deficit.</li>
+      <li>Trusting the scale on one bad day instead of the weekly trend.</li>
+      <li>Eating back every calorie burned during exercise. Fitness trackers often overestimate.</li>
+    </ul>
+    <p class="meta-note">Method: BMR is estimated with the Mifflin-St Jeor equation (1990), then multiplied by an activity factor. Food values are typical averages and vary by brand and recipe.</p>
+  </div>
+</section>
 
-              <!-- Bottom Activity Bar -->
-              <rect x="52" y="238" width="320" height="30" rx="15" class="svg-mini-card" />
-              <rect x="60" y="245" width="175" height="16" rx="8" fill="#22C55E" />
-              <rect x="240" y="245" width="124" height="16" rx="8" fill="#F97316" />
-            </svg>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="wrap" id="foods">
+  <h2>Calories in common foods</h2>
+  <p class="sub">Typical portions. Cooking oil, ghee, butter and sauces change these numbers quickly, so treat them as a guide.</p>
+  <h3 class="tt">Everyday foods</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Food</th><th>Portion</th><th>kcal</th><th>Protein</th></tr></thead>
+    <tbody>
+      <tr><td>Egg, boiled</td><td>1 large</td><td>78</td><td>6 g</td></tr>
+      <tr><td>Chicken breast, cooked</td><td>100 g</td><td>165</td><td>31 g</td></tr>
+      <tr><td>Salmon, cooked</td><td>100 g</td><td>206</td><td>22 g</td></tr>
+      <tr><td>Cooked white rice</td><td>1 cup (160 g)</td><td>205</td><td>4 g</td></tr>
+      <tr><td>Cooked pasta</td><td>1 cup (140 g)</td><td>220</td><td>8 g</td></tr>
+      <tr><td>Oatmeal, cooked</td><td>1 cup (234 g)</td><td>166</td><td>6 g</td></tr>
+      <tr><td>Whole wheat bread</td><td>1 slice</td><td>80</td><td>4 g</td></tr>
+      <tr><td>Plain Greek yogurt</td><td>170 g</td><td>100</td><td>17 g</td></tr>
+      <tr><td>Banana</td><td>1 medium</td><td>105</td><td>1 g</td></tr>
+      <tr><td>Apple</td><td>1 medium</td><td>95</td><td>0 g</td></tr>
+      <tr><td>Almonds</td><td>28 g (a handful)</td><td>165</td><td>6 g</td></tr>
+      <tr><td>Cheese pizza</td><td>1 slice</td><td>285</td><td>12 g</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3 class="tt">Indian foods</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Food</th><th>Portion</th><th>kcal</th><th>Protein</th></tr></thead>
+    <tbody>
+      <tr><td>Roti (no ghee)</td><td>1 medium</td><td>100</td><td>3 g</td></tr>
+      <tr><td>Cooked white rice</td><td>1 katori (150 g)</td><td>195</td><td>4 g</td></tr>
+      <tr><td>Dal, cooked</td><td>1 katori (150 g)</td><td>150</td><td>9 g</td></tr>
+      <tr><td>Paneer</td><td>100 g</td><td>265</td><td>18 g</td></tr>
+      <tr><td>Idli</td><td>2 pieces</td><td>120</td><td>4 g</td></tr>
+      <tr><td>Masala dosa</td><td>1 medium</td><td>300</td><td>6 g</td></tr>
+      <tr><td>Poha</td><td>1 plate (200 g)</td><td>250</td><td>5 g</td></tr>
+      <tr><td>Samosa</td><td>1 piece</td><td>260</td><td>4 g</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><a href="food-calories.html">See the full food calorie list</a>, with guides for roti, rice, egg, dal, paneer and more.</p>
+</section>
 
-    <!-- Calculator & Results Dashboard Section -->
-    <section class="calculator-section" id="calculator" aria-labelledby="calculator-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Interactive Estimator</span>
-          <h2 id="calculator-heading">Daily Energy &amp; TDEE Calculator</h2>
-          <p>Enter your details below to estimate your adult maintenance energy requirements using the Mifflin-St Jeor equation.</p>
-        </div>
+<section class="band" id="faq">
+  <div class="wrap narrow">
+    <h2>Calorie calculator FAQ</h2>
+    <details><summary>How many calories should I eat in a day?</summary><p>It depends on your age, sex, height, weight and how active you are. As a rough guide, many adult women maintain their weight on about 1,800 to 2,200 kcal a day and many adult men on about 2,200 to 2,800 kcal. The calculator above gives you a number based on your own details, which is far more useful than an average.</p></details>
+    <details><summary>How many calories should I eat to lose weight?</summary><p>Start with your maintenance calories and subtract about 500 a day. That usually means losing around half a kilo (about 1 lb) a week. Do not go below 1,200 kcal (women) or 1,500 kcal (men) unless a doctor or dietitian has told you to.</p></details>
+    <details><summary>What is a calorie deficit?</summary><p>A calorie deficit means eating fewer calories than your body uses. Your body makes up the difference from stored energy, mostly body fat. A moderate deficit of 300 to 500 kcal a day is easier to keep up than a crash diet.</p></details>
+    <details><summary>What is BMR?</summary><p>BMR stands for basal metabolic rate. It is the energy your body burns at complete rest to keep your heart beating, your lungs working and your organs running. For most people it is 60 to 70 percent of the calories they burn in a day.</p></details>
+    <details><summary>What is the difference between BMR and TDEE?</summary><p>BMR is what you burn lying still. TDEE, or total daily energy expenditure, is BMR plus everything you do on top: walking, work, exercise and digesting food. TDEE is the figure that matters when you plan your daily calories, and it appears as maintenance calories in the results.</p></details>
+    <details><summary>Which formula does this calorie calculator use?</summary><p>It uses the Mifflin-St Jeor equation to estimate BMR, then multiplies by an activity factor between 1.2 and 1.9 to get maintenance calories. Mifflin-St Jeor is widely used by dietitians and is generally considered more reliable than the older Harris-Benedict formula.</p></details>
+    <details><summary>How accurate is a calorie calculator?</summary><p>Every calculator gives an estimate. Real needs can differ by a few hundred calories from person to person. Follow the result for two to three weeks, track your weight, and adjust by 100 to 150 kcal if it is not moving as expected.</p></details>
+    <details><summary>Can I use pounds and feet instead of kilograms and centimetres?</summary><p>Yes. Use the unit switch at the top of the calculator to move between cm / kg and ft-in / lb. The result is the same either way.</p></details>
+    <details><summary>How much protein do I need each day?</summary><p>The general adult recommendation is about 0.8 g per kg of body weight. People who exercise regularly or are trying to lose weight often do better on 1.6 to 1.8 g per kg, which helps protect muscle. This calculator uses that higher range for its protein target.</p></details>
+    <details><summary>Is it safe to eat 1,200 calories a day?</summary><p>For many people it is too low to sustain. It can leave you tired, hungry and short of nutrients. A smaller deficit you can keep up for months is safer and usually works better. If you are thinking about eating less than 1,200 kcal, speak to a doctor first.</p></details>
+    <details><summary>How many calories are in an egg, a banana or a slice of bread?</summary><p>A large boiled egg has about 78 kcal, a medium banana about 105 kcal, and a slice of whole wheat bread about 80 kcal. See the food tables on this page for more.</p></details>
+    <details><summary>How many calories are in one roti?</summary><p>A plain medium roti has about 100 kcal. A teaspoon of ghee adds roughly 40 to 45 kcal, and a paratha cooked with oil can reach 200 to 300 kcal.</p></details>
+    <details><summary>Can I lose weight eating Indian food?</summary><p>Yes. You do not need to give up dal, roti, sabzi or curd. What matters is portion size, how much oil or ghee goes into cooking, and how often you eat fried snacks and sweets. One katori of rice or two rotis per meal, plenty of vegetables and dal for protein usually keeps the numbers in range.</p></details>
+    <details><summary>How often should I recalculate my calories?</summary><p>Do it again every time your weight changes by about 4 to 5 kg (9 to 11 lb), or when your routine changes, such as starting regular workouts or moving to a desk job.</p></details>
+    <details><summary>Is this calculator suitable for pregnancy or children?</summary><p>No. It is meant for healthy adults. If you are pregnant, breastfeeding, under 18, or managing a condition such as diabetes, thyroid disease or an eating disorder, please get advice from a doctor or registered dietitian.</p></details>
+    <details><summary>Do you save my personal details?</summary><p>No. All calculations happen in your browser. Your last entries are stored only on your own device so you do not have to retype them, and you can clear them with the Clear button.</p></details>
+  </div>
+</section>
+</main>
 
-        <div class="calculator-layout">
-          <!-- Calculator Form Card -->
-          <form class="card calc-card" id="calorie-form" novalidate>
-            <div class="form-top-row">
-              <span class="form-label-heading">Measurement System</span>
-              <div class="unit-toggle" role="group" aria-label="Select measurement units">
-                <button
-                  type="button"
-                  class="unit-btn active"
-                  id="unit-metric"
-                  data-unit="metric"
-                  aria-pressed="true"
-                >
-                  Metric (cm / kg)
-                </button>
-                <button
-                  type="button"
-                  class="unit-btn"
-                  id="unit-imperial"
-                  data-unit="imperial"
-                  aria-pressed="false"
-                >
-                  Imperial (ft/in / lbs)
-                </button>
-              </div>
-            </div>
-
-            <div class="form-grid">
-              <!-- Age -->
-              <div class="form-group">
-                <label for="age-input">Age (years)</label>
-                <input
-                  type="number"
-                  id="age-input"
-                  name="age"
-                  min="1"
-                  max="120"
-                  step="1"
-                  placeholder="e.g., 28"
-                  required
-                  aria-describedby="age-error"
-                />
-                <span class="field-error" id="age-error" role="alert"></span>
-              </div>
-
-              <!-- Sex -->
-              <div class="form-group">
-                <label for="sex-select">Sex (for Mifflin-St Jeor equation)</label>
-                <select id="sex-select" name="sex" required aria-describedby="sex-error">
-                  <option value="">Select sex</option>
-                  <option value="male">Male</option>
-                  <option value="female">Female</option>
-                </select>
-                <span class="field-hint">Used solely as the constant in the metabolic formula.</span>
-                <span class="field-error" id="sex-error" role="alert"></span>
-              </div>
-
-              <!-- Metric Height -->
-              <div class="form-group unit-metric-group" id="metric-height-group">
-                <label for="height-cm">Height (cm)</label>
-                <input
-                  type="number"
-                  id="height-cm"
-                  name="heightCm"
-                  min="80"
-                  max="260"
-                  step="0.1"
-                  placeholder="e.g., 175"
-                  aria-describedby="height-error"
-                />
-              </div>
-
-              <!-- Imperial Height -->
-              <div class="form-group unit-imperial-group hidden" id="imperial-height-group">
-                <label>Height (ft / in)</label>
-                <div class="split-inputs">
-                  <div>
-                    <label for="height-ft" class="sr-only">Feet</label>
-                    <input
-                      type="number"
-                      id="height-ft"
-                      name="heightFt"
-                      min="2"
-                      max="8"
-                      step="1"
-                      placeholder="ft (e.g., 5)"
-                      aria-label="Height in feet"
-                    />
-                  </div>
-                  <div>
-                    <label for="height-in" class="sr-only">Inches</label>
-                    <input
-                      type="number"
-                      id="height-in"
-                      name="heightIn"
-                      min="0"
-                      max="11.9"
-                      step="0.1"
-                      placeholder="in (e.g., 9)"
-                      aria-label="Height in inches"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <!-- Metric Weight -->
-              <div class="form-group unit-metric-group" id="metric-weight-group">
-                <label for="weight-kg">Weight (kg)</label>
-                <input
-                  type="number"
-                  id="weight-kg"
-                  name="weightKg"
-                  min="25"
-                  max="350"
-                  step="0.1"
-                  placeholder="e.g., 70"
-                  aria-describedby="weight-error"
-                />
-              </div>
-
-              <!-- Imperial Weight -->
-              <div class="form-group unit-imperial-group hidden" id="imperial-weight-group">
-                <label for="weight-lbs">Weight (lbs)</label>
-                <input
-                  type="number"
-                  id="weight-lbs"
-                  name="weightLbs"
-                  min="55"
-                  max="770"
-                  step="0.1"
-                  placeholder="e.g., 154"
-                  aria-describedby="weight-error"
-                />
-              </div>
-            </div>
-
-            <div class="shared-messages">
-              <span class="field-error" id="height-error" role="alert"></span>
-              <span class="field-error" id="weight-error" role="alert"></span>
-            </div>
-
-            <!-- Activity Level -->
-            <div class="form-group activity-group">
-              <label for="activity-select">Activity Level</label>
-              <select id="activity-select" name="activity" required aria-describedby="activity-desc activity-error">
-                <option value="1.2">Sedentary (Multiplier: 1.2)</option>
-                <option value="1.375">Lightly Active (Multiplier: 1.375)</option>
-                <option value="1.55" selected>Moderately Active (Multiplier: 1.55)</option>
-                <option value="1.725">Very Active (Multiplier: 1.725)</option>
-                <option value="1.9">Extra Active (Multiplier: 1.9)</option>
-              </select>
-              <p class="activity-description" id="activity-desc">
-                Moderate exercise or sports about 3–5 days per week alongside daily routine movement.
-              </p>
-              <span class="field-error" id="activity-error" role="alert"></span>
-            </div>
-
-            <div class="activity-legend" aria-label="Activity level descriptions">
-              <div class="legend-item"><strong>Sedentary (1.2):</strong> Little or no exercise; mostly desk or seated work.</div>
-              <div class="legend-item"><strong>Lightly Active (1.375):</strong> Light exercise or walking 1–3 days per week.</div>
-              <div class="legend-item"><strong>Moderately Active (1.55):</strong> Moderate exercise or sports 3–5 days per week.</div>
-              <div class="legend-item"><strong>Very Active (1.725):</strong> Hard exercise or sports 6–7 days per week.</div>
-              <div class="legend-item"><strong>Extra Active (1.9):</strong> Very hard daily physical training or physically demanding labor.</div>
-            </div>
-
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary" id="calculate-btn">Calculate Daily Energy</button>
-              <button type="button" class="btn btn-ghost" id="reset-btn">Reset Calculator</button>
-            </div>
-          </form>
-
-          <!-- Results Dashboard / Under-18 Notice Card -->
-          <div class="card results-card" id="results-panel" aria-live="polite">
-            <!-- Initial Placeholder State -->
-            <div class="results-placeholder" id="results-placeholder">
-              <div class="placeholder-icon" aria-hidden="true">📊</div>
-              <h3>Your Results Dashboard</h3>
-              <p>
-                Complete the calculator form and click <strong>Calculate Daily Energy</strong> to view your estimated Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE).
-              </p>
-            </div>
-
-            <!-- Under-18 Friendly Guidance State -->
-            <div class="under18-notice hidden" id="under18-notice" role="status">
-              <div class="notice-badge">Adult Calculator (18+ Only)</div>
-              <h3>Guidance for Growing Individuals Under 18</h3>
-              <p>
-                This calculator is intended for adults aged 18 and above only. Because energy requirements during growth and development differ significantly from adult maintenance formulas, calorie targets are not displayed here.
-              </p>
-              <p>
-                Please consult a qualified healthcare professional or registered dietitian for personalized nutrition and growth guidance. CalorieWise does not provide weight-loss or calorie-restriction recommendations.
-              </p>
-              <button type="button" class="btn btn-secondary" id="under18-reset-btn">Reset Form</button>
-            </div>
-
-            <!-- Active Results Dashboard -->
-            <div class="results-dashboard hidden" id="results-dashboard">
-              <div class="results-header">
-                <div>
-                  <span class="results-kicker">Estimated Maintenance Energy</span>
-                  <h3>Your Daily Energy Summary</h3>
-                </div>
-                <span class="method-pill" id="res-method">Mifflin-St Jeor</span>
-              </div>
-
-              <div class="hero-calorie-box">
-                <span class="hero-cal-label">Daily Energy Needs (TDEE)</span>
-                <div class="hero-cal-value">
-                  <span class="counter" id="res-tdee-main" data-target="0">0</span>
-                  <span class="cal-unit">kcal / day</span>
-                </div>
-                <p class="hero-cal-sub">
-                  Estimated daily calories to maintain current weight at <strong id="res-activity-inline">Moderately Active</strong> level.
-                </p>
-              </div>
-
-              <div class="metrics-grid">
-                <div class="metric-tile">
-                  <span class="metric-label">Estimated BMR</span>
-                  <strong class="metric-value"><span class="counter" id="res-bmr" data-target="0">0</span> kcal/day</strong>
-                  <span class="metric-sub">Rest energy at complete rest</span>
-                </div>
-                <div class="metric-tile">
-                  <span class="metric-label">Estimated TDEE</span>
-                  <strong class="metric-value"><span class="counter" id="res-tdee-card" data-target="0">0</span> kcal/day</strong>
-                  <span class="metric-sub">BMR × Activity Multiplier</span>
-                </div>
-                <div class="metric-tile">
-                  <span class="metric-label">Activity Level</span>
-                  <strong class="metric-value metric-sm" id="res-activity">Moderately Active</strong>
-                  <span class="metric-sub" id="res-multiplier">Multiplier: 1.55×</span>
-                </div>
-                <div class="metric-tile">
-                  <span class="metric-label">Calculation Method</span>
-                  <strong class="metric-value metric-sm">Mifflin-St Jeor</strong>
-                  <span class="metric-sub">Adult maintenance estimate</span>
-                </div>
-              </div>
-
-              <!-- Visual Energy Breakdown (BMR vs Activity Energy) -->
-              <div class="breakdown-box">
-                <div class="breakdown-top">
-                  <h4>Visual Energy Breakdown</h4>
-                  <span class="breakdown-legend-text" id="res-breakdown-ratio">BMR vs. Activity</span>
-                </div>
-
-                <svg
-                  class="energy-bar-svg"
-                  viewBox="0 0 400 32"
-                  role="img"
-                  aria-label="Visual breakdown of Basal Metabolic Rate and Activity Energy"
-                >
-                  <rect x="0" y="4" width="400" height="24" rx="12" class="svg-track" />
-                  <rect id="svg-bmr-bar" x="0" y="4" width="260" height="24" rx="12" fill="#22C55E" />
-                  <rect id="svg-act-bar" x="264" y="4" width="136" height="24" rx="12" fill="#F97316" />
-                </svg>
-
-                <div class="breakdown-stats">
-                  <div class="b-stat">
-                    <span class="swatch swatch-green" aria-hidden="true"></span>
-                    <span>Basal Metabolic Rate (BMR): <strong id="res-bmr-pct">0%</strong> (<span id="res-bmr-kcal">0</span> kcal)</span>
-                  </div>
-                  <div class="b-stat">
-                    <span class="swatch swatch-orange" aria-hidden="true"></span>
-                    <span>Activity Increment: <strong id="res-act-pct">0%</strong> (<span id="res-act-kcal">0</span> kcal)</span>
-                  </div>
-                </div>
-              </div>
-
-              <p class="results-explanation" id="res-explanation"></p>
-
-              <div class="results-actions no-print">
-                <button type="button" class="btn btn-secondary" id="recalculate-btn">Recalculate</button>
-                <button type="button" class="btn btn-secondary" id="print-btn">Print Results</button>
-                <button type="button" class="btn btn-ghost" id="results-reset-btn">Reset Calculator</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Educational Section: How It Works -->
-    <section class="edu-section" id="how-it-works" aria-labelledby="how-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Nutrition &amp; Physiology Basics</span>
-          <h2 id="how-heading">How Daily Energy Estimates Work</h2>
-          <p>Clear, accessible concepts behind daily energy expenditure and maintenance needs.</p>
-        </div>
-
-        <div class="edu-grid">
-          <article class="card edu-card">
-            <div class="edu-icon icon-orange" aria-hidden="true">🔥</div>
-            <h3>What Are Calories?</h3>
-            <p>
-              A dietary calorie (kilocalorie, or kcal) is a unit of energy. Food and beverages supply energy that your body uses to power cellular processes, breathing, circulation, and movement.
-            </p>
-          </article>
-
-          <article class="card edu-card">
-            <div class="edu-icon icon-green" aria-hidden="true">💓</div>
-            <h3>What Is BMR?</h3>
-            <p>
-              Basal Metabolic Rate (BMR) is the estimated energy your body expends at complete rest in a neutral environment to keep vital organs functioning. CalorieWise uses the Mifflin-St Jeor equation for adults 18+.
-            </p>
-          </article>
-
-          <article class="card edu-card">
-            <div class="edu-icon icon-navy" aria-hidden="true">⚡</div>
-            <h3>What Is TDEE?</h3>
-            <p>
-              Total Daily Energy Expenditure (TDEE) is your estimated total daily calorie output, combining BMR with movement, exercise, and everyday physical activity.
-            </p>
-          </article>
-
-          <article class="card edu-card">
-            <div class="edu-icon icon-green" aria-hidden="true">🏃</div>
-            <h3>How Activity Affects Energy</h3>
-            <p>
-              Physical activity—from walking and household tasks to structured workouts or manual labor—increases energy expenditure above resting levels, reflected through activity multipliers from 1.2 to 1.9.
-            </p>
-          </article>
-
-          <article class="card edu-card edu-card-wide">
-            <div class="edu-icon icon-orange" aria-hidden="true">📐</div>
-            <h3>Why Are Calorie Calculations Only Estimates?</h3>
-            <p>
-              Equations like Mifflin-St Jeor rely on population averages for age, height, weight, and sex. Individual metabolism varies due to lean muscle mass, genetics, sleep, hormones, health status, and day-to-day movement differences.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ Accordion Section -->
-    <section class="faq-section" id="faq" aria-labelledby="faq-heading">
-      <div class="container narrow-container">
-        <div class="section-header">
-          <span class="section-tag">Common Questions</span>
-          <h2 id="faq-heading">Frequently Asked Questions</h2>
-          <p>Answers to common questions about calories, BMR, TDEE, and using CalorieWise safely.</p>
-        </div>
-
-        <div class="accordion" id="faq-accordion">
-          <div class="accordion-item">
-            <h3>
-              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">
-                <span>1. What is a calorie?</span>
-                <span class="acc-icon" aria-hidden="true">+</span>
-              </button>
-            </h3>
-            <div class="accordion-panel" id="faq-1" role="region" aria-labelledby="faq-btn-1" hidden>
-              <p>
-                In everyday nutrition, a calorie refers to a kilocalorie (kcal), a measure of energy. Your body uses energy continuously for basic life functions and physical activity.
-              </p>
-            </div>
-          </div>
-
-          <div class="accordion-item">
-            <h3>
-              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">
-                <span>2. What is BMR?</span>
-                <span class="acc-icon" aria-hidden="true">+</span>
-              </button>
-            </h3>
-            <div class="accordion-panel" id="faq-2" role="region" aria-labelledby="faq-btn-2" hidden>
-              <p>
-                Basal Metabolic Rate (BMR) estimates how much energy your body uses at rest to maintain essential functions such as breathing, circulation, and cell maintenance.
-              </p>
-            </div>
-          </div>
-
-          <div class="accordion-item">
-            <h3>
-              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">
-                <span>3. What is TDEE?</span>
-                <span class="acc-icon" aria-hidden="true">+</span>
-              </button>
-            </h3>
-            <div class="accordion-panel" id="faq-3" role="region" aria-labelledby="faq-btn-3" hidden>
-              <p>
-                Total Daily Energy Expenditure (TDEE) estimates your total daily energy burn by multiplying your BMR by an activity factor representing your typical weekly movement and exercise.
-              </p>
-            </div>
-          </div>
-
-          <div class="accordion-item">
-            <h3>
-              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">
-                <span>4. How accurate is this calculator?</span>
-                <span class="acc-icon" aria-hidden="true">+</span>
-              </button>
-            </h3>
-            <div class="accordion-panel" id="faq-4" role="region" aria-labelledby="faq-btn-4" hidden>
-              <p>
-                The Mifflin-St Jeor equation is widely used for adult energy estimation, but any formula is an approximation. Real-world needs can differ from the estimate, so treat results as a helpful starting point rather than an exact measurement.
-              </p>
-            </div>
-          </div>
-
-          <div class="accordion-item">
-            <h3>
-              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-5" id="faq-btn-5">
-                <span>5. Why does activity level matter?</span>
-                <span class="acc-icon" aria-hidden="true">+</span>
-              </button>
-            </h3>
-            <div class="accordion-panel" id="faq-5" role="region" aria-labelledby="faq-btn-5" hidden>
-              <p>
-                Movement and exercise add to your resting energy expenditure. Selecting an activity level that reflects your real routine helps make your TDEE estimate more realistic.
-              </p>
-            </div>
-          </div>
-
-          <div class="accordion-item">
-            <h3>
-              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-6" id="faq-btn-6">
-                <span>6. Can calorie requirements change over time?</span>
-                <span class="acc-icon" aria-hidden="true">+</span>
-              </button>
-            </h3>
-            <div class="accordion-panel" id="faq-6" role="region" aria-labelledby="faq-btn-6" hidden>
-              <p>
-                Yes. Estimated calorie needs can shift as you age, change body weight or body composition, or adjust your daily activity and training schedule.
-              </p>
-            </div>
-          </div>
-
-          <div class="accordion-item">
-            <h3>
-              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-7" id="faq-btn-7">
-                <span>7. Is this calculator suitable for children and teenagers?</span>
-                <span class="acc-icon" aria-hidden="true">+</span>
-              </button>
-            </h3>
-            <div class="accordion-panel" id="faq-7" role="region" aria-labelledby="faq-btn-7" hidden>
-              <p>
-                No. This tool is designed strictly for adults aged 18 and older. Children and adolescents have distinct growth and nutritional needs and should consult a healthcare professional or registered dietitian.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About & Privacy / Medical Disclaimer Section -->
-    <section class="about-section" id="about" aria-labelledby="about-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">About CalorieWise</span>
-          <h2 id="about-heading">Simple Tools for Better Health Awareness</h2>
-          <p>
-            CalorieWise is an educational tool that helps adults understand estimated daily energy requirements.
-          </p>
-        </div>
-
-        <div class="about-grid">
-          <article class="card info-card" id="privacy-policy">
-            <h3>Privacy First (100% Local)</h3>
-            <p>
-              All calculations run locally inside your browser using JavaScript. CalorieWise never uploads your personal calculator inputs to a server, uses no backend database, and does not store sensitive personal information.
-            </p>
-          </article>
-
-          <article class="card info-card" id="medical-disclaimer">
-            <h3>Medical Disclaimer</h3>
-            <p>
-              Results provided by CalorieWise are general mathematical estimates for educational purposes only and are not medical, nutritional, or clinical advice. CalorieWise does not encourage restrictive diets, extreme calorie reduction, or rapid weight changes. Always consult a qualified healthcare provider or registered dietitian for personal health decisions.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a href="#home" class="brand" aria-label="CalorieWise Home">
-          <span class="brand-logo" aria-hidden="true">
-            <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="36" height="36" rx="10" fill="#22C55E" fill-opacity="0.16" />
-              <path d="M20.5 6L11 19.5H17.5L15.5 30L25 16.5H18.5L20.5 6Z" fill="#22C55E" />
-              <circle cx="27" cy="9" r="3.5" fill="#F97316" />
-            </svg>
-          </span>
-          <span class="brand-name">Calorie<span class="accent-green">Wise</span></span>
-        </a>
-        <p class="footer-tagline">Understand Your Daily Energy Needs.</p>
-      </div>
-
-      <div class="footer-links-col">
-        <h4>Navigation</h4>
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#calculator">Calculator</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#about">About</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-links-col">
-        <h4>Policies</h4>
-        <ul>
-          <li><a href="#privacy-policy">Privacy Policy</a></li>
-          <li><a href="#medical-disclaimer">Disclaimer</a></li>
-          <li><a href="./sitemap.xml">Sitemap</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="container footer-bottom">
-      <p>&copy; <span id="current-year">2026</span> CalorieWise. Educational estimates only; not medical advice.</p>
-    </div>
-  </footer>
+<footer>
+  <div class="wrap foot">
+    <div><h2 class="fh">Calculators</h2><ul><li><a href="index.html">Calorie Calculator</a></li><li><a href="bmi-calculator.html">BMI Calculator</a></li><li><a href="tdee-calculator.html">TDEE Calculator</a></li><li><a href="bmr-calculator.html">BMR Calculator</a></li><li><a href="protein-calculator.html">Protein Calculator</a></li><li><a href="water-intake-calculator.html">Water Intake Calculator</a></li><li><a href="calorie-deficit-calculator.html">Calorie Deficit Calculator</a></li><li><a href="calorie-meal-plans.html">1200, 1500 and 2000 Calorie Meal Plans</a></li></ul></div>
+    <div><h2 class="fh">Food calories</h2><ul><li><a href="food-calories.html">All food calories</a></li><li><a href="calories-in-roti.html">Calories in roti</a></li><li><a href="calories-in-rice.html">Calories in rice</a></li><li><a href="calories-in-egg.html">Calories in an egg</a></li><li><a href="calories-in-dal.html">Calories in dal</a></li><li><a href="calories-in-paneer.html">Calories in paneer</a></li></ul></div>
+    <div><h2 class="fh">Site</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy policy</a></li><li><a href="terms.html">Terms and conditions</a></li><li><a href="disclaimer.html">Medical disclaimer</a></li><li><a href="#" id="cookie-settings">Cookie settings</a></li></ul></div>
+  </div>
+  <div class="wrap foot-note">
+    <p><strong>Calories Calculator</strong> gives estimates for general information only. It is not medical advice. Please consult a doctor or registered dietitian before making big changes to your diet.</p>
+    <p class="small">&copy; <span id="yr">2026</span> Calories Calculator</p>
+  </div>
+</footer>
+<script src="script.js" defer></script>
+<script src="site.js" defer></script>
 </body>
 </html>
