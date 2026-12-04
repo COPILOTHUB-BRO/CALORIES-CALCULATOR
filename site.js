@@ -33,8 +33,13 @@
     if (document.getElementById('cc-banner')) return;
     var b = document.createElement('div');
     b.id = 'cc-banner'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Cookie consent');
-    b.innerHTML = '<p>We use essential storage to remember your last inputs. With your permission we also use analytics cookies to count visits and see which pages are useful. Read our <a href="privacy-policy.html">privacy policy</a>.</p>' +
-      '<div class="cc-actions"><button type="button" class="cc-btn" id="cc-accept">Accept</button><button type="button" class="cc-btn" id="cc-decline">Decline</button></div>';
+    var T = { banner: 'We use essential storage to remember your last inputs. With your permission we also use analytics cookies to count visits and see which pages are useful.', accept: 'Accept', decline: 'Decline' };
+    try { var j = JSON.parse(document.getElementById('i18n').textContent); T.banner = j.banner; T.accept = j.accept; T.decline = j.decline; } catch (e) {}
+    var root = document.body.getAttribute('data-root') || '';
+    b.innerHTML = '<p></p><div class="cc-actions"><button type="button" class="cc-btn" id="cc-accept"></button><button type="button" class="cc-btn" id="cc-decline"></button></div>';
+    b.firstChild.textContent = T.banner + ' ';
+    var pl = document.createElement('a'); pl.href = root + 'privacy-policy.html'; pl.textContent = 'Privacy policy'; b.firstChild.appendChild(pl);
+    b.querySelector('#cc-accept').textContent = T.accept; b.querySelector('#cc-decline').textContent = T.decline;
     document.body.appendChild(b);
     document.getElementById('cc-accept').addEventListener('click', function () { set('all'); b.remove(); onConsent(); });
     document.getElementById('cc-decline').addEventListener('click', function () { set('essential'); b.remove(); stopGA(); });
@@ -43,6 +48,8 @@
     if (!choice) show();
     var cs = document.getElementById('cookie-settings');
     if (cs) cs.addEventListener('click', function (e) { e.preventDefault(); show(); });
+    var ls = document.getElementById('langsel');
+    if (ls) ls.addEventListener('change', function () { location.href = (document.body.getAttribute('data-root') || '') + ls.value; });
     // email is assembled in the browser so address-harvesting bots do not find it in the HTML
     var m = document.getElementById('mail');
     if (m) m.addEventListener('click', function (e) {
